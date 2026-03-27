@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHẦN 1 CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU HỆ CƠ</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+</head>
+<body class="bg-red-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const rawQuizData = `
+PHẦN 1 CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU HỆ CƠ
+TEAMDRCAT
+Tài liệu được biên soạn dựa trên kiến thức chuẩn Y HÀ NỘI
+ 
+Phần 1: Đại cương về Hệ cơ
+Câu 1: Loại mô cơ nào sau đây có đặc điểm tế bào chứa một hoặc hai nhân nằm ở trung tâm, phân nhánh và không có khả năng tái sinh sau tổn thương?
+A. Cơ trơn
+B. Cơ bám xương
+C. Cơ tim
+D. Cơ vân
+Đáp án: C
+Giải thích: Cơ tim bao gồm các tế bào phân nhánh, với 1 hay 2 nhân nằm ở trung tâm. Đặc biệt, cơ tim không thể tái sinh sau tổn thương, điều này giải thích tại sao tổn thương cơ tim do nhồi máu thường để lại sẹo vĩnh viễn. Cơ bám xương có nhiều nhân ở ngoại vi, còn cơ trơn có một nhân ở trung tâm nhưng có khả năng phân chia.
+Câu 2: Đặc điểm nào sau đây là đúng khi mô tả về sợi cơ bám xương?
+A. Có một nhân nằm ở trung tâm tế bào.
+B. Có khả năng phân bào để tăng số lượng sau khi sinh.
+C. Các nhân nằm ở ngoại vi, ngay dưới màng sợi cơ.
+D. Có khả năng tái sinh mạnh mẽ nhờ các tế bào cơ trơn lân cận.
+Đáp án: C
+Giải thích: Sợi cơ của cơ bám xương là những sợi cơ dài, nhiều nhân. Một đặc điểm nhận dạng quan trọng là "các nhân nằm ở ngoại vi, ngay dưới màng sợi cơ". Sợi cơ bám xương không có khả năng phân bào sau khi sinh và khả năng tái sinh của nó rất hạn chế, chủ yếu nhờ vào các tế bào vệ tinh.
+Câu 3: Tế bào vệ tinh có vai trò quan trọng trong việc tái sinh loại cơ nào sau tổn thương?
+A. Cơ tim
+B. Cơ trơn
+C. Cơ bám xương (cơ vân)
+D. Tất cả các loại cơ trên
+Đáp án: C
+Giải thích: Tế bào vệ tinh nằm giữa màng sợi cơ và màng đáy của cơ bám xương. Chúng được cho là "có thể giúp tái sinh cơ vân sau tổn thương bằng cách hòa nhập vào sợi cơ tổn thương (để sửa chữa) hay hòa nhập với nhau tạo sợi cơ mới". Cơ tim không tái sinh và cơ trơn tái sinh bằng cách phân chia chính tế bào của nó.
+Câu 4: Cơ nào sau đây được xếp vào loại cơ không tự ý?
+A. Cơ hoành
+B. Cơ nhị đầu cánh tay
+C. Cơ tim và cơ trơn
+D. Cơ delta
+Đáp án: C
+Giải thích: Cơ tim và cơ trơn được chi phối bởi hệ thần kinh tự chủ và hoạt động không theo ý muốn, do đó được gọi là cơ không tự ý. Mặc dù một số cơ bám xương như cơ hoành có thể hoạt động không dưới sự kiểm soát của ý thức, chúng vẫn thuộc nhóm cơ tự ý vì có thể được điều khiển chủ động.
+Câu 5: Tên gọi của cơ ức - đòn - chũm được đặt theo tiêu chí nào?
+A. Hình dạng
+B. Vị trí
+C. Động tác
+D. Chỗ bám
+Đáp án: D
+Giải thích: Cơ ức - đòn - chũm là một ví dụ điển hình của việc đặt tên theo chỗ bám, vì nó đi "từ các điểm bám vào xương ức và xương đòn đi tới mỏm chũm".
+Câu 6: Lớp mô liên kết bao bọc toàn bộ một cơ bám xương được gọi là gì?
+A. Màng nội cơ 
+B. Màng chu cơ 
+C. Màng trên cơ 
+D. Mạc sâu 
+Đáp án: C
+Giải thích: Cấu trúc của cơ bám xương được tổ chức theo các lớp mô liên kết. "Mỗi cơ bám xương được bao bọc bằng một mô liên kết dày đặc, không đều gọi là màng trên cơ". Màng chu cơ bao bọc một bó sợi cơ, và màng nội cơ bao bọc từng sợi cơ riêng lẻ.
+Câu 7: Một bệnh nhân bị gãy xương chày và phải bó bột trong 8 tuần. Sau khi tháo bột, bác sĩ nhận thấy vùng bắp chân của bệnh nhân nhỏ hơn đáng kể so với bên còn lại. Hiện tượng này được gọi là gì?
+A. Xơ hóa cơ
+B. Tăng sản cơ
+C. Phì đại cơ
+D. Teo cơ do không hoạt động
+Đáp án: D
+Giải thích: Tình trạng không hoạt động do bất động lâu ngày dẫn đến teo cơ. "Trái lại, tình trạng không hoạt động do bất động lâu ngày dẫn tới teo cơ". Đây là do sự giảm tổng hợp các tơ cơ, làm cho sợi cơ nhỏ lại.
+Câu 8: Cấu trúc nào sau đây được xem là một "gân rộng, dẹt"?
+A. Mạc 
+B. Cân 
+C. Dây chằng 
+D. Màng gian cốt 
+Đáp án: B
+Giải thích: Cân được định nghĩa là "những tấm mô sợi đặc màu trắng như ngọc trai, có thể được xem như là những gân rộng, dẹt của các cơ rộng, dẹt và có chỗ bám rộng".
+Câu 9: Một đơn vị vận động bao gồm:
+A. Một sợi cơ và tất cả các nơron vận động chi phối cho nó.
+B. Một nơron vận động và một bó sợi cơ.
+C. Một nơron vận động và tất cả các sợi cơ do nó chi phối.
+D. Một khớp thần kinh - cơ.
+Đáp án: C
+Giải thích: Định nghĩa của một đơn vị vận động là "Mỗi nhánh trục cùng tất cả các sợi cơ do nó chi phối được gọi là một đơn vị vận động". Kích thước của đơn vị vận động (số sợi cơ trên một nơron) quyết định độ tinh tế của cử động.
+Câu 10: Tình trạng liệt cứng xảy ra khi nào?
+A. Nơron vận động chi phối trực tiếp cho cơ bị tổn thương.
+B. Các nơron ức chế ở vỏ não hoặc các đường vận động đi xuống bị tổn thương.
+C. Khớp thần kinh - cơ bị phong bế.
+D. Cơ bị xơ hóa do mất chi phối thần kinh lâu ngày.
+Đáp án: B
+Giải thích: Liệt cứng được đặc trưng bởi tăng trương lực và tăng phản xạ. Nó xảy ra khi "nơron vận động chi phối cơ bám xương không bị tổn thương nhưng các nơron chi phối cho nơron này, trong đó có các nơron ức chế, bị tổn thương". Tổn thương nơron vận động trực tiếp gây ra liệt mềm.
+Câu 11: Theo kiến trúc sợi cơ, cơ delta được xếp vào loại nào?
+A. Cơ lông vũ đơn 
+B. Cơ lông vũ kép 
+C. Cơ đa lông vũ 
+D. Cơ song song 
+Đáp án: C
+Giải thích: Cơ delta là một ví dụ điển hình của cơ đa lông vũ, với các sợi cơ chạy chếch từ nhiều điểm khác nhau của đai ngực và hội tụ vào một gân trung tâm. Kiến trúc này giúp tạo ra lực co rất mạnh.
+Câu 12: Một bệnh nhân nam 30 tuổi bị tai nạn giao thông, gãy kín 1/3 giữa xương chày. Vài giờ sau, bệnh nhân than đau dữ dội, căng tức ở vùng cẳng chân trước, không giảm khi dùng thuốc giảm đau thông thường. Bàn chân có dấu hiệu tê bì và yếu khi gấp mu chân. Chẩn đoán có khả năng nhất là gì?
+A. Tắc động mạch chày trước
+B. Tổn thương thần kinh mác sâu
+C. Hội chứng khoang cấp tính
+D. Viêm cân mạc hoại tử
+Đáp án: C
+Giải thích: Các triệu chứng đau dữ dội không tương xứng với tổn thương, căng tức, và rối loạn thần kinh (tê bì, yếu cơ) sau chấn thương ở một vùng được bao bọc bởi mạc kín là điển hình của hội chứng khoang . Áp lực tăng cao trong khoang chèn ép mạch máu và thần kinh, gây thiếu máu và hoại tử. "Trường hợp có chấn thương gây chảy máu vào các khoang mạc kín, các thành phần trong khoang có thể bị hoại tử do áp lực tăng và thiếu máu, gây nên hội chứng khoang".
+Câu 13: Theo phân loại của Mathes & Nahai về cấp máu cho cơ, cơ lưng rộng thuộc loại nào, khiến nó trở thành một vạt cơ lý tưởng trong phẫu thuật tạo hình?
+A. Loại I: một cuống mạch duy nhất.
+B. Loại III: hai cuống mạch trội.
+C. Loại IV: nhiều cuống mạch nhỏ bằng nhau.
+D. Loại V: một cuống mạch trội và nhiều cuống mạch nhỏ tiết đoạn.
+Đáp án: D
+Giải thích: Cơ lưng rộng được xếp vào loại V. Nó "được cấp máu bởi một cuống mạch trội đi vào gần chỗ bám tận (động mạch ngực lưng) và nhiều cuống mạch nhỏ tiết đoạn đi vào dọc đường bám nguyên ủy dài (các nhánh xuyên từ động mạch gian sườn và thắt lưng)". Sự tồn tại của một cuống mạch trội, lớn và đáng tin cậy làm cho nó rất phù hợp để lấy vạt cơ trong phẫu thuật.
+Câu 14: Cấu trúc nào sau đây có chức năng nhận cảm áp lực tại chỗ tiếp nối cơ - gân?
+A. Thoi cơ 
+B. Đầu tận cùng tự do
+C. Cơ quan gân của Golgi
+D. Tế bào vệ tinh
+Đáp án: C
+Giải thích: Cơ quan gân của Golgi là các đầu tận cùng thần kinh có chức năng nhận cảm áp lực (lực căng) và có mặt ở chỗ tiếp nối cơ - gân. Chúng đóng vai trò trong việc điều hòa lực giải bảo vệ cơ khỏi bị co quá mức.
+Câu 15: Loại cơ nào có tế bào hình thoi, một nhân và có khả năng phân chia?
+A. Cơ tim
+B. Cơ trơn
+C. Cơ bám xương
+D. Cơ vân
+Đáp án: B
+Giải thích: Tế bào cơ trơn được mô tả là "nhỏ hơn tế bào cơ vân và có hình thoi, thuôn lại ở hai đầu, có một nhân nằm ở phần phình của tế bào. Tế bào cơ trơn có khả năng phân chia".
+Câu 16: Nguyên ủy của một cơ thường được định nghĩa là:
+A. Đầu bám di động nhiều hơn khi cơ co.
+B. Đầu bám gần hơn ở các chi.
+C. Đầu bám vào gân.
+D. Đầu bám vào xương lớn hơn.
+Đáp án: B
+Giải thích: Nguyên ủy là đầu cố định, ít di động hơn khi cơ co. "Ở các chi, đầu nguyên ủy là đầu gần của các cơ". Đầu di động nhiều hơn được gọi là bám tận.
+Câu 17: Các sợi trục lớn có myelin của nơron vận động alpha (α) chi phối cho cấu trúc nào?
+A. Các sợi cơ trong thoi cơ.
+B. Các sợi cơ bám xương thông thường (sợi cơ ngoài thoi).
+C. Cơ trơn thành mạch máu trong cơ.
+D. Các cơ quan Golgi của gân.
+Đáp án: B
+Giải thích: Thần kinh chi phối cho cơ chứa nhiều loại sợi. "Các sợi vận động chủ yếu là các sợi trục lớn có myelin của nơron vận động α chi phối cho các sợi cơ" (tức là các sợi cơ chính tạo ra lực co). Các nơron vận động gamma (γ) chi phối cho các sợi trong thoi cơ.
+Câu 18: Cấu trúc nào được hình thành bởi sự liên tiếp của các màng nội cơ, chu cơ và trên cơ vượt quá phần bụng cơ?
+A. Mạc sâu
+B. Vách gian cơ
+C. Gân hoặc cân
+D. Rốn mạch - thần kinh
+Đáp án: C
+Giải thích: Các lớp mô liên kết bao bọc cơ không chỉ có chức năng bảo vệ mà còn truyền lực co. Chúng "chạy vượt quá các sợi cơ ở bụng cơ để tạo nên, hay liên tiếp với, các gân hay cân".
+Câu 19: Cơ thẳng bụng có các đường gân cắt ngang. Đặc điểm kiến trúc này cho phép cơ hoạt động như thế nào?
+A. Giống như một cơ đa lông vũ, tạo lực rất mạnh.
+B. Các đoạn cơ có thể co độc lập.
+C. Tăng tầm vận động của cơ.
+D. Giống như các cơ có các sợi chạy song song trên toàn bộ chiều dài.
+Đáp án: D
+Giải thích: Cơ thẳng bụng được xếp vào loại cơ có các sợi song song với đường lực kéo. Các đường gân cắt ngang chia cơ thành các đoạn ngắn. Loại cơ này có "các sợi cơ riêng lẻ có thể chạy trên toàn bộ chiều dài cơ, hoặc chỉ chạy thành từng đoạn ngắn giữa những đường gân cắt ngang (như ở cơ thẳng bụng)". Về mặt chức năng, nó hoạt động như một cơ song song dài.
+Câu 20: Tại sao cơ tim lại có rất nhiều ty thể?
+A. Để dự trữ canxi cho sự co cơ.
+B. Để tổng hợp các protein co rút actin và myosin.
+C. Để đáp ứng nhu cầu chuyển hóa năng lượng cao và hoạt động liên tục không mỏi.
+D. Để giúp cơ tim tái sinh sau tổn thương.
+Đáp án: C
+Giải thích: Cơ tim hoạt động liên tục suốt đời và cần nguồn cung cấp năng lượng (ATP) khổng lồ. Cơ tim "có khả năng chuyển hóa năng lượng cao bởi nhiều mitochondria bên trong tế bào (chiếm 40% thể tích khối cơ tương)". Điều này giúp cơ tim chống mỏi hiệu quả.
+ 
+Phần 2: Cơ và Mạc của Chi trên
+Câu 21: Nhóm cơ nào sau đây có vai trò chính trong việc giữ vững khớp vai và được gọi chung là đai xoay?
+A. Cơ delta, cơ tròn lớn, cơ ngực lớn
+B. Cơ trên gai, cơ dưới gai, cơ tròn bé, cơ dưới vai
+C. Cơ thang, cơ lưng rộng, cơ trám
+D. Cơ nhị đầu, cơ tam đầu, cơ quạ - cánh tay
+Đáp án: B
+Giải thích: Đai xoay được tạo nên bởi gân của bốn cơ: cơ trên gai, cơ dưới gai, cơ tròn bé và cơ dưới vai. Các gân này "dính liền nhau để tạo nên một vòng tròn gần hoàn chỉnh bao quanh khớp vai", đóng vai trò cực kỳ quan trọng trong việc giữ vững chỏm xương cánh tay trong ổ chảo.
+Câu 22: Một bệnh nhân bị gãy xương cánh tay ở đoạn cổ phẫu thuật. Sau đó, bệnh nhân không thể giạng cánh tay và có vùng mất cảm giác da ở vùng ụ vai. Thần kinh nào có khả năng bị tổn thương nhất?
+A. Thần kinh cơ bì
+B. Thần kinh nách
+C. Thần kinh quay
+D. Thần kinh trên vai
+Đáp án: B
+Giải thích: Thần kinh nách đi qua lỗ tứ giác cùng với động mạch mũ cánh tay sau, rất gần với cổ phẫu thuật xương cánh tay nên dễ bị tổn thương khi gãy xương ở vị trí này. Thần kinh nách chi phối cho cơ delta (cơ giạng tay chính) và cơ tròn bé, đồng thời cảm giác cho vùng da trên cơ delta (ụ vai). Cơ delta là cơ giạng cánh tay chính.
+Câu 23: Cơ nào sau đây có động tác xoay trong cánh tay và được chi phối bởi thần kinh dưới vai trên và dưới?
+A. Cơ trên gai
+B. Cơ dưới gai
+C. Cơ tròn bé
+D. Cơ dưới vai
+Đáp án: D
+Giải thích: Cơ dưới vai là cơ duy nhất trong nhóm cơ đai xoay thực hiện động tác xoay trong cánh tay. Các cơ trên gai (giạng), dưới gai (xoay ngoài) và tròn bé (xoay ngoài) thực hiện các động tác khác. Động tác của cơ dưới vai là "Xoay trong cánh tay tại khớp vai".
+Câu 24: Một bệnh nhân sau phẫu thuật cắt bỏ tuyến vú và nạo hạch nách, khi được yêu cầu chống tay vào tường, xương vai bên phẫu thuật nhô ra sau trông như một "cánh gà". Dấu hiệu này là do liệt cơ nào?
+A. Cơ thang
+B. Cơ lưng rộng
+C. Cơ răng trước
+D. Cơ trám
+Đáp án: C
+Giải thích: Dấu hiệu "xương vai hình cánh gà" là triệu chứng kinh điển của liệt cơ răng trước. Cơ này có tác dụng giữ xương vai áp sát vào thành ngực. Khi liệt, xương vai bị kéo ra sau và vào trong. Thần kinh chi phối cho cơ này là thần kinh ngực dài, một dây thần kinh dài và nông ở thành trong nách nên dễ bị tổn thương trong phẫu thuật vùng này.
+Câu 25: Động tác gấp và khép cánh tay tại khớp vai được thực hiện bởi cơ nào sau đây?
+A. Cơ trên gai
+B. Cơ dưới gai
+C. Cơ quạ - cánh tay
+D. Cơ tròn bé
+Đáp án: C
+Giải thích: Cơ quạ - cánh tay có nguyên ủy từ mỏm quạ và bám tận vào mặt trong thân xương cánh tay. Chức năng của nó là "Gấp và khép cánh tay tại khớp vai".
+Câu 26: Ngăn trước của cánh tay (ngăn cơ gấp) chứa các cơ nào sau đây?
+A. Cơ nhị đầu cánh tay, cơ tam đầu cánh tay, cơ cánh tay
+B. Cơ nhị đầu cánh tay, cơ cánh tay, cơ quạ - cánh tay
+C. Cơ tam đầu cánh tay, cơ khuỷu
+D. Cơ cánh tay quay, cơ nhị đầu cánh tay, cơ cánh tay
+Đáp án: B
+Giải thích: Cánh tay được chia thành hai ngăn bởi các vách gian cơ. "Ngăn trước của cánh tay chứa ba cơ là cơ nhị đầu cánh tay, cơ cánh tay và cơ quạ cánh tay".
+Câu 27: Thần kinh nào chi phối vận động cho tất cả các cơ trong ngăn trước của cánh tay?
+A. Thần kinh giữa
+B. Thần kinh trụ
+C. Thần kinh quay
+D. Thần kinh cơ bì
+Đáp án: D
+Giải thích: Các cơ trong ngăn trước cánh tay (cơ nhị đầu, cơ cánh tay, cơ quạ - cánh tay) "được chi phối bởi thần kinh cơ bì".
+Câu 28: Một bệnh nhân bị gãy 1/3 giữa thân xương cánh tay. Sau khi xương lành, bệnh nhân không thể duỗi cổ tay và các ngón tay (dấu hiệu "bàn tay rũ"). Thần kinh nào có khả năng bị tổn thương nhất?
+A. Thần kinh giữa
+B. Thần kinh trụ
+C. Thần kinh quay
+D. Thần kinh nách
+Đáp án: C
+Giải thích: Thần kinh quay chạy trong rãnh thần kinh quay ở mặt sau xương cánh tay, áp sát vào xương nên rất dễ bị tổn thương khi gãy 1/3 giữa thân xương cánh tay. Thần kinh này chi phối cho toàn bộ các cơ duỗi ở cánh tay và cẳng tay. Liệt thần kinh quay gây ra dấu hiệu "bàn tay rũ" do liệt các cơ duỗi cổ tay và ngón tay.
+Câu 29: Ngoài động tác gấp cẳng tay, cơ nhị đầu cánh tay còn có một động tác rất mạnh khác là gì?
+A. Sấp cẳng tay
+B. Ngửa cẳng tay
+C. Duỗi cẳng tay
+D. Khép cánh tay
+Đáp án: B
+Giải thích: Cơ nhị đầu cánh tay có gân bám tận vào lồi củ xương quay. Khi cơ co, nó kéo xương quay xoay ra ngoài, gây động tác ngửa cẳng tay. Đây là cơ ngửa cẳng tay mạnh nhất. Động tác của cơ được mô tả là "Gấp cẳng tay tại khớp khuỷu, ngửa cẳng tay tại khớp quay trụ gần và gấp cánh tay tại khớp vai".
+Câu 30: Cơ nào được xem là cơ gấp cẳng tay "thuần túy" và mạnh nhất, hoạt động hiệu quả ở mọi tư thế sấp hay ngửa của cẳng tay?
+A. Cơ nhị đầu cánh tay
+B. Cơ cánh tay
+C. Cơ cánh tay quay
+D. Cơ sấp tròn
+Đáp án: B
+Giải thích: Cơ cánh tay bám vào mỏm vẹt xương trụ, một xương không tham gia vào động tác sấp ngửa. Do đó, nó chỉ thực hiện động tác gấp khuỷu và hoạt động mạnh mẽ ở mọi tư thế của cẳng tay, được coi là cơ gấp của khuỷu tay. Cơ nhị đầu cánh tay gấp mạnh nhất khi cẳng tay ở tư thế ngửa.
+Câu 31: Lỗ tứ giác được giới hạn bởi các cấu trúc nào sau đây?
+A. Cơ tròn lớn, cơ tròn bé, xương cánh tay, đầu dài cơ tam đầu
+B. Cơ tròn lớn, cơ tròn bé, xương vai, đầu dài cơ tam đầu
+C. Cơ dưới vai, cơ tròn lớn, xương cánh tay, đầu dài cơ tam đầu
+D. Cơ thang, cơ delta, xương đòn, xương vai
+Đáp án: A
+Giải thích: Lỗ tứ giác là một khe hở quan trọng ở thành sau nách. Nó được giới hạn bởi cơ tròn bé ở trên, cơ tròn lớn ở dưới, xương cánh tay (cổ phẫu thuật) ở ngoài và đầu dài cơ tam đầu ở trong. Thần kinh nách và động mạch mũ cánh tay sau đi qua lỗ này.
+Câu 32: Hầu hết các cơ ở ngăn trước cẳng tay có nguyên ủy chung từ đâu?
+A. Mỏm trên lồi cầu ngoài xương cánh tay
+B. Mỏm trên lồi cầu trong xương cánh tay
+C. Mỏm khuỷu xương trụ
+D. Mỏm trâm xương quay
+Đáp án: B
+Giải thích: Các cơ gấp ở cẳng tay trước (lớp nông) có một nguyên ủy chung là mỏm trên lồi cầu trong của xương cánh tay. Ví dụ như cơ sấp tròn, cơ gấp cổ tay quay, cơ gan tay dài, cơ gấp cổ tay trụ.
+Câu 33: Cấu trúc nào sau đây KHÔNG đi qua ống cổ tay?
+A. Thần kinh giữa
+B. Gân cơ gấp các ngón tay nông
+C. Gân cơ gấp các ngón tay sâu
+D. Gân cơ gấp cổ tay trụ
+Đáp án: D
+Giải thích: Ống cổ tay được giới hạn bởi các xương cổ tay và hãm gân gấp. Nó chứa thần kinh giữa và 9 gân (4 gân gấp nông, 4 gân gấp sâu, và 1 gân gấp ngón cái dài). Gân cơ gấp cổ tay trụ bám tận vào xương đậu và xương móc, nằm ngoài ống cổ tay.
+Câu 34: Một bệnh nhân nữ, 45 tuổi, làm nghề đánh máy, than phiền về tình trạng tê và đau rát ở ngón cái, ngón trỏ, ngón giữa và nửa ngoài ngón nhẫn, đặc biệt vào ban đêm. Khám thấy teo nhẹ cơ ở ô mô cái. Chẩn đoán có khả năng nhất là gì?
+A. Hội chứng ống Guyon
+B. Hội chứng ống cổ tay
+C. Viêm khớp dạng thấp
+D. Tổn thương rễ thần kinh C6
+Đáp án: B
+Giải thích: Các triệu chứng tê và đau theo vùng chi phối cảm giác của thần kinh giữa ở bàn tay, cùng với teo cơ ô mô cái (do thần kinh giữa chi phối), là biểu hiện kinh điển của Hội chứng ống cổ tay. Tình trạng này xảy ra do thần kinh giữa bị chèn ép trong ống cổ tay.
+Câu 35: Cơ nào ở cẳng tay sau có tác dụng gấp cẳng tay tại khớp khuỷu?
+A. Cơ duỗi các ngón tay
+B. Cơ duỗi cổ tay trụ
+C. Cơ cánh tay quay
+D. Cơ ngửa
+Đáp án: C
+Giải thích: Mặc dù nằm trong khu cơ duỗi (ngăn sau) và được chi phối bởi thần kinh quay, cơ cánh tay quay lại có đường đi ở phía trước khớp khuỷu, do đó động tác chính của nó là gấp cẳng tay. Đây là một ngoại lệ quan trọng cần nhớ. Động tác của nó là "Gấp cẳng tay tại khớp khuỷu...".
+Câu 36: Thần kinh nào chi phối cho cơ gấp cổ tay trụ và nửa trong của cơ gấp các ngón tay sâu?
+A. Thần kinh giữa
+B. Thần kinh quay
+C. Thần kinh trụ
+D. Thần kinh gian cốt trước
+Đáp án: C
+Giải thích: Ở ngăn trước cẳng tay, hầu hết các cơ được chi phối bởi thần kinh giữa. Tuy nhiên, có một ngoại lệ rưỡi (1.5 cơ) được chi phối bởi thần kinh trụ: đó là cơ gấp cổ tay trụ và hai bó trong (nửa trong) của cơ gấp các ngón tay sâu.
+Câu 37: Khi một bệnh nhân bị tổn thương thần kinh giữa ở khuỷu tay, họ sẽ không thể gấp đốt xa của ngón tay nào khi cố gắng nắm tay lại?
+A. Ngón IV và V
+B. Ngón I, II và III
+C. Chỉ ngón I
+D. Tất cả các ngón
+Đáp án: B
+Giải thích: Cơ gấp các ngón tay sâu chịu trách nhiệm gấp các đốt xa. Nửa ngoài của cơ này (chi phối cho ngón II và III) do thần kinh giữa chi phối. Cơ gấp ngón cái dài (chi phối cho ngón I) cũng do thần kinh giữa chi phối. Do đó, khi tổn thương thần kinh giữa ở khuỷu, bệnh nhân sẽ mất khả năng gấp đốt xa của ngón I, II và III. Nửa trong của cơ (chi phối ngón IV, V) do thần kinh trụ chi phối nên vẫn hoạt động.
+Câu 38: Hõm lào giải phẫu được giới hạn bởi gân của các cơ nào?
+A. Gân cơ duỗi cổ tay quay dài và ngắn
+B. Gân cơ giạng ngón cái dài, duỗi ngón cái ngắn và duỗi ngón cái dài
+C. Gân cơ duỗi các ngón và duỗi ngón trỏ
+D. Gân cơ gấp cổ tay quay và gan tay dài
+Đáp án: B
+Giải thích: Hõm lào giải phẫu là một vùng lõm hình tam giác ở mu cổ tay. Nó được giới hạn phía trước (phía quay) bởi gân cơ giạng ngón cái dài và duỗi ngón cái ngắn, và phía sau (phía trụ) bởi gân cơ duỗi ngón cái dài.
+Câu 39: Nhóm cơ mô cái chủ yếu được chi phối bởi thần kinh nào?
+A. Thần kinh quay
+B. Thần kinh trụ
+C. Thần kinh giữa
+D. Thần kinh bì cẳng tay trong
+Đáp án: C
+Giải thích: Nhóm cơ mô cái, bao gồm cơ giạng ngón cái ngắn, cơ đối chiếu ngón cái và bó nông cơ gấp ngón cái ngắn, chịu trách nhiệm cho các cử động tinh tế của ngón cái. Nhóm này chủ yếu được chi phối bởi nhánh mô cái của thần kinh giữa. "Thần kinh giữa chi phối cơ giạng ngón cái ngắn, cơ đối chiếu ngón cái, bó nông cơ gấp ngón cái ngắn...".
+Câu 40: Động tác giạng và khép các ngón tay (II-V) được thực hiện bởi nhóm cơ nội tại nào của bàn tay?
+A. Các cơ giun
+B. Các cơ gian cốt
+C. Các cơ mô cái và mô út
+D. Các cơ gấp ngón nông và sâu
+Đáp án: B
+Giải thích: Các cơ gian cốt chịu trách nhiệm cho động tác giạng (cơ gian cốt mu tay) và khép (cơ gian cốt gan tay) các ngón tay II-V. Các cơ này đều do thần kinh trụ chi phối.
+Câu 41: Một bệnh nhân không thể giữ một tờ giấy giữa ngón cái và ngón trỏ (dấu hiệu Froment dương tính). Điều này cho thấy sự yếu kém của cơ nào và tổn thương thần kinh nào?
+A. Cơ gấp ngón cái dài, thần kinh giữa
+B. Cơ khép ngón cái, thần kinh trụ
+C. Cơ đối chiếu ngón cái, thần kinh giữa
+D. Cơ gian cốt mu tay I, thần kinh trụ
+Đáp án: B
+Giải thích: Dấu hiệu Froment dương tính kiểm tra sức mạnh của cơ khép ngón cái. Khi cơ này yếu, bệnh nhân sẽ bù trừ bằng cách gấp mạnh đốt gian ngón của ngón cái (sử dụng cơ gấp ngón cái dài do thần kinh giữa chi phối). Cơ khép ngón cái được chi phối bởi nhánh sâu của thần kinh trụ. Do đó, dấu hiệu này cho thấy tổn thương thần kinh trụ.
+Câu 42: Cơ nào sau đây có gân đi qua đốt giữa của các ngón tay II-V bằng cách tách đôi (gân thủng)?
+A. Cơ gấp các ngón tay sâu
+B. Cơ gấp các ngón tay nông
+C. Cơ duỗi các ngón tay
+D. Các cơ giun
+Đáp án: B
+Giải thích: Gân của cơ gấp các ngón tay nông đi xuống và bám vào đốt giữa của các ngón II-V. Tại đây, mỗi gân "tách đôi thành 2 chẽ để bám vào 2 sườn bên đốt giữa". Khe hở này cho phép gân của cơ gấp các ngón tay sâu (gân xuyên) đi qua để bám vào đốt xa.
+Câu 43: Tất cả các cơ trong ngăn sau (khu duỗi) của cẳng tay được chi phối bởi thần kinh nào?
+A. Thần kinh giữa
+B. Thần kinh trụ
+C. Thần kinh quay
+D. Thần kinh cơ bì
+Đáp án: C
+Giải thích: Thần kinh quay và nhánh sâu của nó (thần kinh gian cốt sau) chịu trách nhiệm chi phối vận động cho tất cả 12 cơ trong ngăn sau của cẳng tay.
+Câu 44: Mạc đòn - ngực bị xuyên qua bởi cấu trúc nào sau đây?
+A. Động mạch nách
+B. Tĩnh mạch đầu
+C. Thần kinh ngực dài
+D. Tĩnh mạch nền
+Đáp án: B
+Giải thích: Mạc đòn - ngực là một lá sợi dày nằm sau cơ ngực lớn, bao bọc cơ dưới đòn và cơ ngực bé. "Tĩnh mạch đầu, các mạch ngực - cùng vai và thần kinh ngực ngoài đi qua mạc đòn - ngực".
+Câu 45: Cơ nào sau đây KHÔNG phải là cơ ngoại lai của chi trên (cơ có nguyên ủy từ cột sống hoặc lồng ngực)?
+A. Cơ thang
+B. Cơ lưng rộng
+C. Cơ răng trước
+D. Cơ trên gai
+Đáp án: D
+Giải thích: Cơ ngoại lai của chi trên là cơ có nguyên ủy từ thân mình và bám tận vào chi trên. Cơ thang, lưng rộng, răng trước đều có nguyên ủy từ cột sống hoặc xương sườn. Cơ trên gai là cơ nội tại, có cả nguyên ủy (hố trên gai xương vai) và bám tận (củ lớn xương cánh tay) đều nằm trên xương của chi trên.
+Câu 46: Cơ nào thực hiện động tác xoay ngoài cánh tay tại khớp vai?
+A. Cơ dưới vai
+B. Cơ ngực lớn
+C. Cơ dưới gai và cơ tròn bé
+D. Cơ tròn lớn
+Đáp án: C
+Giải thích: Động tác xoay ngoài cánh tay chủ yếu được thực hiện bởi hai cơ ở mặt sau vai là cơ dưới gai và cơ tròn bé. Cả hai đều bám vào củ lớn xương cánh tay. Cơ dưới vai xoay trong, cơ ngực lớn và cơ tròn lớn cũng xoay trong.
+Câu 47: Cơ nào sau đây bám vào mào củ bé của xương cánh tay?
+A. Cơ trên gai
+B. Cơ dưới gai
+C. Cơ tròn lớn
+D. Cơ tròn bé
+Đáp án: C
+Giải thích: Bám tận của các cơ rất quan trọng để xác định động tác. Cơ tròn lớn có bám tận tại "Mép trong rãnh gian củ (mào củ bé)" và có động tác duỗi, khép, xoay trong cánh tay. Cơ dưới vai bám vào củ bé. Các cơ trên gai, dưới gai, tròn bé bám vào củ lớn.
+Câu 48: Động tác đối chiếu ngón cái (kéo ngón cái qua gan tay để gặp các ngón khác) được thực hiện bởi cơ nào?
+A. Cơ giạng ngón cái ngắn
+B. Cơ khép ngón cái
+C. Cơ đối chiếu ngón cái
+D. Cơ gấp ngón cái ngắn
+Đáp án: C
+Giải thích: Cơ đối chiếu ngón cái là cơ chủ lực cho động tác đối chiếu, một cử động phức hợp và đặc trưng của bàn tay người. Động tác của nó được mô tả là "Kéo ngón cái qua gan tay để gặp các ngón khác (đối chiếu)".
+Câu 49: Ống cánh tay là một khoang cơ-mạc chứa các mạch cánh tay. Thành trước-ngoài của ống này được tạo bởi cơ nào?
+A. Cơ tam đầu cánh tay
+B. Cơ cánh tay
+C. Cơ quạ - cánh tay và cơ nhị đầu cánh tay
+D. Vách gian cơ trong
+Đáp án: C
+Giải thích: Ống cánh tay được giới hạn "ở trước - ngoài là cơ quạ - cánh tay và cơ nhị đầu cánh tay". Nó chứa động mạch cánh tay và các thần kinh đi kèm.
+Câu 51: Cơ nào sau đây KHÔNG có nguyên ủy từ mỏm trên lồi cầu ngoài xương cánh tay?
+A. Cơ duỗi cổ tay quay dài
+B. Cơ duỗi cổ tay quay ngắn
+C. Cơ duỗi các ngón tay
+D. Cơ ngửa
+Đáp án: A
+Giải thích: Hầu hết các cơ duỗi ở lớp nông đều có nguyên ủy chung từ mỏm trên lồi cầu ngoài. Tuy nhiên, cơ duỗi cổ tay quay dài có nguyên ủy cao hơn, từ "Mào trên lồi cầu ngoài xương cánh tay".
+Câu 52: Cơ sấp vuông có động tác gì và nằm ở đâu?
+A. Sấp cẳng tay, nằm ở 1/4 dưới cẳng tay.
+B. Ngửa cẳng tay, nằm ở 1/4 trên cẳng tay.
+C. Gấp cổ tay, nằm ở giữa cẳng tay.
+D. Duỗi cổ tay, nằm ở 1/4 dưới cẳng tay.
+Đáp án: A
+Giải thích: Cơ sấp vuông là cơ nằm ở lớp sâu nhất của ngăn trước cẳng tay, tại "1/4 dưới cẳng tay". Nó đi từ xương trụ sang xương quay và là cơ chủ lực cho động tác sấp cẳng tay.
+Câu 53: Các cơ giun của bàn tay có nguyên ủy đặc biệt từ đâu?
+A. Các xương đốt bàn tay
+B. Hãm gân gấp
+C. Các gân của cơ gấp các ngón tay sâu
+D. Cân gan tay
+Đáp án: C
+Giải thích: Các cơ giun là 4 cơ nhỏ có nguyên ủy độc đáo từ "các gân gấp sâu các ngón". Chúng có tác dụng gấp đốt gần và duỗi các đốt giữa, xa.
+Câu 54: Một bệnh nhân bị vết thương sâu ở giữa cẳng tay trước. Khám thấy bệnh nhân không thể gấp đốt gian ngón của ngón cái và đốt xa của ngón trỏ. Thần kinh nào có khả năng bị tổn thương?
+A. Nhánh nông thần kinh quay
+B. Thần kinh gian cốt trước
+C. Thần kinh gian cốt sau
+D. Nhánh sâu thần kinh trụ
+Đáp án: B
+Giải thích: Thần kinh gian cốt trước là một nhánh của thần kinh giữa, chi phối cho các cơ lớp sâu của ngăn trước cẳng tay, bao gồm cơ gấp ngón cái dài (gấp đốt gian ngón cái) và nửa ngoài của cơ gấp các ngón tay sâu (gấp đốt xa ngón trỏ và giữa). Tổn thương thần kinh này gây ra dấu hiệu "OK" không hoàn chỉnh.
+Câu 55: Cơ nào sau đây là cơ ngoại lai của chi trên, có tác dụng nâng và khép xương vai?
+A. Cơ delta
+B. Cơ tròn lớn
+C. Cơ trám lớn và cơ trám bé
+D. Cơ dưới đòn
+Đáp án: C
+Giải thích: Các cơ trám (lớn và bé) là các cơ ngoại lai, đi từ cột sống đến bờ trong xương vai. Chức năng của chúng là "Nâng, khép và xoay xương vai xuống dưới".
+ 
+Phần 3: Cơ và Mạc của Chi dưới
+Câu 56: Cơ nào là cơ duỗi đùi mạnh nhất tại khớp hông?
+A. Cơ mông nhỡ
+B. Cơ mông lớn
+C. Nhóm cơ đùi sau 
+D. Cơ khép lớn
+Đáp án: B
+Giải thích: Cơ mông lớn là cơ lớn nhất và mạnh nhất của cơ thể, có tác dụng chính là "Duỗi đùi". Nó đặc biệt quan trọng trong các động tác cần lực mạnh như đứng dậy từ tư thế ngồi, leo cầu thang hoặc chạy.
+Câu 57: Một bệnh nhân được chẩn đoán tổn thương thần kinh mông trên. Khi đứng trên chân bên tổn thương, bác sĩ quan sát thấy khung chậu bên đối diện bị hạ thấp xuống. Dấu hiệu này được gọi là gì?
+A. Dấu hiệu Trendelenburg
+B. Dấu hiệu Thomas
+C. Dấu hiệu Lasegue
+D. Dấu hiệu ngăn kéo trước
+Đáp án: A
+Giải thích: Thần kinh mông trên chi phối cho cơ mông nhỡ và cơ mông bé, là những cơ có vai trò chính trong việc giạng đùi và giữ vững khung chậu khi đứng một chân. Khi các cơ này bị liệt, khung chậu bên đối diện (bên chân đang ở pha đu) sẽ bị rơi xuống. Đây là dấu hiệu Trendelenburg kinh điển.
+Câu 58: Cơ hình quả lê có mối liên quan lâm sàng quan trọng với cấu trúc nào sau đây?
+A. Thần kinh đùi
+B. Thần kinh bịt
+C. Thần kinh ngồi
+D. Động mạch mông dưới
+Đáp án: C
+Giải thích: Thần kinh ngồi, dây thần kinh lớn nhất cơ thể, thường đi ra khỏi chậu hông ở bờ dưới của cơ hình quả lê. Sự co thắt hoặc phì đại của cơ này có thể chèn ép thần kinh ngồi, gây ra một tình trạng gọi là hội chứng cơ hình quả lê, với các triệu chứng đau lan xuống mặt sau đùi.
+Câu 59: Tam giác đùi được giới hạn bởi các cấu trúc nào?
+A. Dây chằng bẹn, cơ may, cơ lược
+B. Dây chằng bẹn, cơ may, bờ trong cơ khép dài
+C. Cơ thắt lưng-chậu, cơ may, cơ khép dài
+D. Dây chằng bẹn, cơ thẳng đùi, cơ thon
+Đáp án: B
+Giải thích: Tam giác đùi là một vùng giải phẫu quan trọng ở mặt trước đùi. Nó được giới hạn "ở trên bởi dây chằng bẹn, ở ngoài bởi cơ may và ở trong bởi bờ trong cơ khép dài".
+Câu 60: Các cấu trúc trong tam giác đùi, kể từ ngoài vào trong, được sắp xếp theo thứ tự nào?
+A. Tĩnh mạch, Động mạch, Thần kinh (V-A-N)
+B. Thần kinh, Động mạch, Tĩnh mạch (N-A-V)
+C. Động mạch, Tĩnh mạch, Thần kinh (A-V-N)
+D. Thần kinh, Tĩnh mạch, Động mạch (N-V-A)
+Đáp án: B
+Giải thích: Các thành phần chính trong tam giác đùi, từ ngoài vào trong, là Thần kinh đùi (Nerve), Động mạch đùi (Artery), và Tĩnh mạch đùi (Vein). Thứ tự này có thể được ghi nhớ bằng từ viết tắt NAVEL (Nerve, Artery, Vein, Empty space, Lymphatics).
+Câu 61: Tất cả các cơ trong ngăn trước của đùi (ngăn cơ duỗi) chủ yếu được chi phối bởi thần kinh nào?
+A. Thần kinh ngồi
+B. Thần kinh bịt
+C. Thần kinh đùi
+D. Thần kinh mông trên
+Đáp án: C
+Giải thích: Ngăn trước của đùi chứa cơ tứ đầu đùi và cơ may. "Các cơ nhóm trước... do thần kinh đùi chi phối". Thần kinh này chịu trách nhiệm cho động tác duỗi gối và gấp hông.
+Câu 62: Cơ tứ đầu đùi bao gồm bốn đầu cơ. Đầu cơ nào trong số đó đi qua cả khớp hông và khớp gối?
+A. Cơ rộng ngoài
+B. Cơ rộng trong
+C. Cơ rộng giữa
+D. Cơ thẳng đùi
+Đáp án: D
+Giải thích: Cơ thẳng đùi có nguyên ủy từ gai chậu trước dưới, do đó nó bắt chéo qua khớp hông. Ba cơ rộng còn lại đều có nguyên ủy từ xương đùi. Vì vậy, chỉ có cơ thẳng đùi tham gia vào cả động tác gấp đùi và duỗi cẳng chân.
+Câu 63: Nhóm cơ khép đùi (ngăn trong) chủ yếu được chi phối bởi thần kinh nào?
+A. Thần kinh đùi
+B. Thần kinh bịt
+C. Thần kinh ngồi
+D. Thần kinh mông dưới
+Đáp án: B
+Giải thích: Các cơ trong ngăn trong của đùi (cơ lược, các cơ khép, cơ thon) có chức năng chính là khép đùi. Nhóm cơ này, ngoại trừ một phần cơ lược và cơ khép lớn, chủ yếu "do thần kinh bịt chi phối".
+Câu 64: Cơ nào sau đây có hai phần và được chi phối bởi hai dây thần kinh khác nhau (thần kinh bịt và thần kinh ngồi)?
+A. Cơ khép dài
+B. Cơ khép ngắn
+C. Cơ khép lớn
+D. Cơ nhị đầu đùi
+Đáp án: C
+Giải thích: Cơ khép lớn là một cơ rất lớn có hai phần: phần khép và phần duỗi (tương tự cơ đùi sau). Phần khép ở phía trước được chi phối bởi thần kinh bịt, trong khi phần duỗi ở phía sau được chi phối bởi nhánh chày của thần kinh ngồi.
+Câu 65: Nhóm cơ đùi sau có chung nguyên ủy từ đâu?
+A. Mào chậu
+B. Đường ráp xương đùi
+C. Ụ ngồi
+D. Xương mu
+Đáp án: C
+Giải thích: Ba cơ thuộc nhóm hamstrings (cơ bán gân, cơ bán màng, và đầu dài cơ nhị đầu đùi) đều có nguyên ủy chung từ ụ ngồi của xương chậu.
+Câu 66: Cấu trúc "chân ngỗng" ở mặt trong gối được tạo bởi gân của ba cơ nào?
+A. Cơ may, cơ thon, cơ bán gân
+B. Cơ may, cơ thon, cơ bán màng
+C. Cơ thẳng đùi, cơ rộng trong, cơ thon
+D. Cơ bán gân, cơ bán màng, cơ bụng chân
+Đáp án: A
+Giải thích: Chân ngỗng là chỗ bám tận chung của ba gân cơ ở mặt trong, phía trên xương chày. Ba cơ đó là cơ may, cơ thon, và cơ bán gân. 
+Câu 67: Các cơ trong ngăn trước của cẳng chân có động tác chính là gì?
+A. Gấp gan chân và nghiêng trong
+B. Gấp mu chân và duỗi các ngón
+C. Gấp gan chân và nghiêng ngoài
+D. Duỗi gối và gấp mu chân
+Đáp án: B
+Giải thích: Ngăn trước cẳng chân chứa các cơ như cơ chày trước, cơ duỗi các ngón chân dài, và cơ duỗi ngón chân cái dài. Chức năng chung của chúng là "gấp mu chân tại khớp cổ chân và duỗi các ngón chân".
+Câu 68: Một bệnh nhân bị chấn thương vùng đầu trên xương mác. Sau đó, bệnh nhân không thể gấp mu chân và nghiêng ngoài bàn chân, dáng đi phải nhấc cao gối để bàn chân không quét đất ("dáng đi chân gà"). Thần kinh nào có khả năng bị tổn thương nhất?
+A. Thần kinh chày
+B. Thần kinh mác chung
+C. Thần kinh mác sâu
+D. Thần kinh mác nông
+Đáp án: B
+Giải thích: Thần kinh mác chung chạy vòng quanh cổ xương mác, một vị trí rất nông và dễ bị tổn thương. Nó chia thành nhánh mác sâu (chi phối ngăn trước - gấp mu chân) và nhánh mác nông (chi phối ngăn ngoài - nghiêng ngoài). Tổn thương thần kinh mác chung gây liệt cả hai ngăn, dẫn đến "bàn chân rũ" và mất khả năng nghiêng ngoài, gây ra dáng đi đặc trưng.
+Câu 69: Cơ tam đầu cẳng chân được tạo nên bởi những cơ nào?
+A. Cơ bụng chân và cơ chày sau
+B. Cơ bụng chân và cơ dép
+C. Cơ dép và cơ gan chân
+D. Cơ bụng chân, cơ dép và cơ gan chân
+Đáp án: B
+Giải thích: Cơ tam đầu cẳng chân, cơ chính tạo nên bắp chân, "do cơ bụng chân (với hai đầu trong và ngoài) và cơ dép tạo nên". Cả ba đầu này hợp lại thành gân gót (gân Achilles).
+Câu 70: Tất cả các cơ ở vùng cẳng chân sau (cả lớp nông và sâu) đều được chi phối bởi thần kinh nào?
+A. Thần kinh mác chung
+B. Thần kinh mác sâu
+C. Thần kinh chày
+D. Thần kinh hiển
+Đáp án: C
+Giải thích: Thần kinh chày, một nhánh của thần kinh ngồi, đi xuống trong ngăn sau của cẳng chân và "chi phối cho toàn bộ các cơ vùng cẳng chân sau".
+Câu 71: Ống cổ chân nằm ở sau mắt cá trong chứa các cấu trúc đi từ cẳng chân xuống gan chân. Cấu trúc nào sau đây KHÔNG đi qua ống cổ chân?
+A. Gân cơ chày sau
+B. Gân cơ gấp các ngón chân dài
+C. Thần kinh chày
+D. Gân gót (gân Achilles)
+Đáp án: D
+Giải thích: Ống cổ chân được giới hạn bởi hãm gân gấp. Gân gót bám vào mặt sau xương gót, nằm hoàn toàn bên ngoài ống này.
+Câu 72: Động tác nghiêng ngoài bàn chân được thực hiện chủ yếu bởi các cơ trong ngăn nào của cẳng chân?
+A. Ngăn trước
+B. Ngăn ngoài
+C. Ngăn sau nông
+D. Ngăn sau sâu
+Đáp án: B
+Giải thích: Ngăn ngoài của cẳng chân chứa cơ mác dài và cơ mác ngắn. Chức năng chính của chúng là "gấp gan chân và nghiêng ngoài bàn chân".
+Câu 73: Cơ nào sau đây có tác dụng "mở khóa" khớp gối bằng cách xoay trong xương chày trên xương đùi khi bắt đầu gấp gối từ tư thế duỗi hoàn toàn?
+A. Cơ khoeo
+B. Cơ bán màng
+C. Cơ bụng chân
+D. Cơ may
+Đáp án: A
+Giải thích: Cơ khoeo là một cơ nhỏ, sâu ở vùng khoeo. Khi gối duỗi hết cỡ, nó co để xoay nhẹ xương chày vào trong (hoặc xoay ngoài xương đùi), làm "mở khóa" khớp gối và cho phép động tác gấp bắt đầu. Động tác của nó là "Gấp và xoay trong cẳng chân".
+Câu 74: Cơ nào sau đây có nguyên ủy từ cẳng chân nhưng gân của nó chạy chéo qua gan chân để bám vào nền xương đốt bàn chân I và xương chêm trong, giúp nâng đỡ vòm ngang của bàn chân?
+A. Cơ chày trước
+B. Cơ chày sau
+C. Cơ mác dài
+D. Cơ mác ngắn
+Đáp án: C
+Giải thích: Gân cơ mác dài có đường đi đặc biệt: vòng sau mắt cá ngoài, đi dưới xương gót và xương hộp, rồi chạy "chéch qua gan chân để tới bám tận vào nền xương đốt bàn chân I và xương chêm trong". Đường đi này tạo thành một cái quai treo, giúp "giữ vững các vòm gan chân".
+Câu 75: Một vận động viên marathon than đau nhói ở vùng gan chân, đặc biệt là ở gót chân vào buổi sáng khi bước những bước đầu tiên. Tình trạng này rất có thể liên quan đến viêm cấu trúc nào?
+A. Gân cơ gấp các ngón chân ngắn
+B. Cân gan chân
+C. Cơ vuông gan chân
+D. Dây chằng gan chân dài
+Đáp án: B
+Giải thích: Các triệu chứng mô tả là kinh điển của viêm cân gan chân. Cân gan chân là một dải mô liên kết dày, chạy từ củ gót đến nền các ngón chân, có vai trò nâng đỡ vòm dọc của bàn chân. Các vi chấn thương lặp đi lặp lại có thể gây viêm tại chỗ bám của nó vào xương gót.
+Câu 76: Cơ duy nhất ở mu chân là cơ nào?
+A. Cơ duỗi ngón cái ngắn
+B. Cơ duỗi các ngón chân ngắn
+C. Các cơ gian cốt mu chân
+D. Cơ mác ba
+Đáp án: B
+Giải thích: Vùng mu chân chỉ có một cơ nội tại là cơ duỗi các ngón chân ngắn. Bó đi vào ngón cái thường được gọi riêng là cơ duỗi ngón cái ngắn, nhưng nó là một phần của cơ duỗi các ngón chân ngắn.
+Câu 77: Các cơ giun và gian cốt ở bàn chân có vai trò gì đối với các ngón chân?
+A. Chỉ gấp các ngón chân
+B. Chỉ duỗi các ngón chân
+C. Gấp đốt gần, duỗi các đốt giữa và xa
+D. Gấp đốt xa và duỗi đốt gần
+Đáp án: C
+Giải thích: Tương tự như ở bàn tay, các cơ giun và gian cốt ở bàn chân có tác dụng phức hợp: chúng gấp các khớp đốt bàn - đốt ngón (đốt gần) và duỗi các khớp gian đốt ngón (đốt giữa và xa).
+Câu 78: Thần kinh nào chi phối cho hầu hết các cơ nội tại ở gan chân?
+A. Thần kinh gan chân trong và thần kinh gan chân ngoài
+B. Thần kinh mác sâu và thần kinh mác nông
+C. Thần kinh hiển
+D. Thần kinh bắp chân
+Đáp án: A
+Giải thích: Thần kinh chày chia thành thần kinh gan chân trong và thần kinh gan chân ngoài ở sau mắt cá trong. Hai thần kinh này chịu trách nhiệm chi phối cho tất cả các cơ nội tại của gan chân. Thần kinh gan chân ngoài chi phối nhiều cơ hơn so với thần kinh gan chân trong.
+Câu 79: Dải chậu - chày là chỗ dày lên của mạc đùi và là nơi bám tận của hai cơ nào?
+A. Cơ mông lớn và cơ mông nhỡ
+B. Cơ mông lớn và cơ căng mạc đùi
+C. Cơ căng mạc đùi và cơ may
+D. Cơ mông nhỡ và cơ mông bé
+Đáp án: B
+Giải thích: Dải chậu - chày là một dải cân rất chắc ở mặt ngoài đùi. Nó nhận phần lớn gân bám tận của cơ mông lớn và toàn bộ gân của cơ căng mạc đùi, sau đó chạy xuống bám vào lồi cầu ngoài xương chày.
+Câu 80: Ống cơ khép chứa các cấu trúc nào sau đây?
+A. Động mạch và tĩnh mạch đùi, thần kinh hiển
+B. Động mạch và tĩnh mạch đùi, thần kinh ngồi
+C. Thần kinh đùi, động mạch mũ đùi ngoài
+D. Thần kinh bịt, động mạch bịt
+Đáp án: A
+Giải thích: Ống cơ khép là một khe gian cơ ở 1/3 giữa đùi, là đường đi cho các mạch máu từ tam giác đùi xuống vùng khoeo. Nó "chứa đoạn xa của động mạch và tĩnh mạch đùi, thần kinh hiển, thần kinh tới cơ rộng trong và phần tận cùng của thần kinh bịt".
+Câu 81: Cơ nào sau đây KHÔNG được coi là một "cơ đùi sau" (hamstring) thực sự vì nó không đi qua khớp hông?
+A. Cơ bán gân
+B. Cơ bán màng
+C. Đầu dài cơ nhị đầu đùi
+D. Đầu ngắn cơ nhị đầu đùi
+Đáp án: D
+Giải thích: Theo định nghĩa, một cơ hamstring phải có nguyên ủy từ ụ ngồi và đi qua cả khớp hông (để duỗi đùi) và khớp gối (để gấp cẳng chân). Đầu ngắn cơ nhị đầu đùi có nguyên ủy từ đường ráp xương đùi, do đó nó chỉ đi qua khớp gối và chỉ có tác dụng gấp cẳng chân.
+Câu 82: Cơ nào sau đây có tác dụng chính là gấp đùi tại khớp hông và được tạo thành bởi sự hợp nhất của hai cơ từ thành bụng sau và hố chậu?
+A. Cơ tứ đầu đùi
+B. Cơ thắt lưng - chậu
+C. Cơ lược
+D. Cơ may
+Đáp án: B
+Giải thích: Cơ thắt lưng - chậu được tạo bởi cơ thắt lưng lớn và cơ chậu. Chúng hợp lại và đi dưới dây chằng bẹn để bám vào mấu chuyển nhỏ xương đùi, là cơ gấp đùi mạnh nhất.
+Câu 83: Hãm gân duỗi dưới ở cổ chân có hình dạng gì?
+A. Hình chữ nhật
+B. Hình tam giác
+C. Hình chữ Y
+D. Hình tròn
+Đáp án: C
+Giải thích: Hãm gân duỗi dưới được mô tả là "một dải mạc hình chữ Y với cuống của chữ Y bám vào mặt trên của phần trước xương gót". Hai trụ của nó bám vào mắt cá trong và cân gan chân.
+Câu 84: Cơ vuông gan chân có chức năng gì?
+A. Gấp các ngón chân
+B. Giạng các ngón chân
+C. Chỉnh lại hướng kéo của gân cơ gấp các ngón chân dài
+D. Nâng đỡ vòm dọc trong
+Đáp án: C
+Giải thích: Gân của cơ gấp các ngón chân dài đi vào gan chân từ phía trong (phía chày), do đó hướng kéo của nó hơi chéo. Cơ vuông gan chân bám vào bờ sau ngoài của gân này, giúp "Chỉnh lại hướng tác dụng của cơ gấp các ngón chân dài", làm cho lực kéo thẳng trục hơn với các ngón chân.
+Câu 85: Động tác gấp gan chân được thực hiện bởi các cơ trong ngăn nào của cẳng chân?
+A. Ngăn trước
+B. Ngăn ngoài
+C. Ngăn sau
+D. Cả ngăn ngoài và ngăn sau
+Đáp án: D
+Giải thích: Động tác gấp gan chân (kiễng chân) được thực hiện bởi các cơ rất mạnh ở ngăn sau (cơ tam đầu, cơ chày sau, các cơ gấp ngón). Ngoài ra, các cơ ở ngăn ngoài (cơ mác dài và ngắn) cũng có tác dụng phụ là gấp gan chân. Do đó, cả hai ngăn đều tham gia.
+Câu 86: Lỗ tĩnh mạch hiển trên mạc đùi là nơi đi qua của cấu trúc nào?
+A. Tĩnh mạch hiển bé
+B. Tĩnh mạch hiển lớn
+C. Động mạch đùi
+D. Thần kinh đùi
+Đáp án: B
+Giải thích: Lỗ tĩnh mạch hiển là một lỗ trên mạc đùi, "là nơi đi qua của tĩnh mạch hiển lớn, các nhánh nhỏ của động mạch đùi và các mạch bạch huyết" để tĩnh mạch hiển lớn đổ vào tĩnh mạch đùi.
+Câu 87: Động tác nghiêng trong bàn chân được thực hiện chủ yếu bởi hai cơ nào?
+A. Cơ chày trước và cơ chày sau
+B. Cơ mác dài và cơ mác ngắn
+C. Cơ chày trước và cơ mác dài
+D. Cơ chày sau và cơ mác ngắn
+Đáp án: A
+Giải thích: Động tác nghiêng trong là sự kết hợp của cơ chày trước (ngăn trước) và cơ chày sau (ngăn sau sâu). Cả hai cơ này đều có gân đi ở phía trong (phía chày) của trục khớp dưới sên, do đó khi co sẽ kéo bàn chân vào trong.
+Câu 88: Cơ nào sau đây có tác dụng duỗi 4 ngón chân ngoài và gấp mu chân?
+A. Cơ duỗi ngón chân cái dài
+B. Cơ duỗi các ngón chân dài
+C. Cơ duỗi các ngón chân ngắn
+D. Cơ mác ba
+Đáp án: B
+Giải thích: Cơ duỗi các ngón chân dài nằm ở ngăn trước cẳng chân. Nó có tác dụng "Duỗi bốn ngón chân ngoài và gấp mu chân".
+Câu 89: Bó mạch - thần kinh nào sau đây đi giữa cơ bụng chân và cơ dép?
+A. Bó mạch thần kinh chày
+B. Bó mạch thần kinh mác
+C. Bó mạch thần kinh khoeo
+D. Thần kinh bắp chân và tĩnh mạch hiển bé
+Đáp án: D
+Giải thích: Thần kinh bắp chân và tĩnh mạch hiển bé là các cấu trúc nông, đi xuống ở đường giữa bắp chân, trong rãnh giữa hai đầu của cơ bụng chân, sau đó đi nông hơn trên bề mặt cơ dép.
+Câu 90: Cơ nào sau đây bám vào lồi củ của xương đốt bàn chân V?
+A. Cơ chày trước
+B. Cơ mác dài
+C. Cơ mác ngắn
+D. Cơ mác ba
+Đáp án: C
+Giải thích: Gân của cơ mác ngắn chạy sau mắt cá ngoài và bám tận vào "mặt mu của lồi củ xương đốt bàn chân V". Cơ mác ba cũng bám vào nền xương đốt bàn V nhưng ở vị trí khác.
+ 
+Phần 4: Cơ và Mạc của Đầu, Cổ và Thân
+Câu 91: Tất cả các cơ bám da mặt (cơ biểu hiện nét mặt) đều được chi phối bởi thần kinh nào?
+A. Thần kinh sinh ba (V)
+B. Thần kinh mặt (VII)
+C. Thần kinh thiệt hầu (IX)
+D. Thần kinh hạ thiệt (XII)
+Đáp án: B
+Giải thích: Thần kinh mặt (VII) là dây thần kinh vận động cho tất cả các cơ mặt, chịu trách nhiệm cho việc biểu lộ cảm xúc. "Về chi phối thần kinh, tất cả các cơ mặt do thần kinh mặt chi phối".
+Câu 92: Một bệnh nhân 50 tuổi đột ngột bị liệt nửa mặt phải: mắt phải nhắm không kín, không nhăn trán được, góc miệng bên phải bị xệ xuống và không huýt sáo được. Đây là triệu chứng của tổn thương cấu trúc nào?
+A. Vỏ não vận động bên trái
+B. Thần kinh sinh ba (V) bên phải
+C. Thần kinh mặt (VII) ngoại biên bên phải
+D. Thần kinh hạ thiệt (XII) bên phải
+Đáp án: C
+Giải thích: Các triệu chứng mô tả (liệt toàn bộ nửa mặt, bao gồm cả phần trên và dưới) là kinh điển của liệt thần kinh mặt ngoại biên (liệt Bell). Tổn thương này ảnh hưởng đến tất cả các nhánh của thần kinh mặt ở cùng bên, gây liệt các cơ tương ứng như cơ vòng mắt, cơ trán, cơ vòng miệng.
+Câu 93: Cơ nào có tác dụng ép má vào răng khi thổi kèn hoặc huýt sáo?
+A. Cơ cắn
+B. Cơ cười
+C. Cơ thổi kèn (cơ mút)
+D. Cơ gò má lớn
+Đáp án: C
+Giải thích: Cơ thổi kèn hay cơ mút tạo nên thành bên của khoang miệng. Chức năng của nó là "Ép má vào răng như khi thổi, mút và huýt sáo" và giữ cho thức ăn không bị rơi ra ngoài khi nhai.
+Câu 94: Nhóm cơ nhai được chi phối bởi nhánh nào của thần kinh sinh ba?
+A. Nhánh mắt (V1)
+B. Nhánh hàm trên (V2)
+C. Nhánh hàm dưới (V3)
+D. Cả ba nhánh
+Đáp án: C
+Giải thích: Bốn cơ nhai chính (cơ cắn, cơ thái dương, cơ chân bướm trong và ngoài) đều được chi phối vận động bởi nhánh hàm dưới (V3) của thần kinh sinh ba (V).
+Câu 95: Cơ nào có vai trò chính trong việc kéo hàm dưới ra trước và há miệng?
+A. Cơ thái dương
+B. Cơ cắn
+C. Cơ chân bướm trong
+D. Cơ chân bướm ngoài
+Đáp án: D
+Giải thích: Cơ chân bướm ngoài là cơ duy nhất trong nhóm cơ nhai có tác dụng chính là há miệng. Nó thực hiện điều này bằng cách "kéo mỏm lồi cầu và đĩa khớp xương hàm dưới ra trước", làm cho chỏm lồi cầu xoay và trượt ra trước, hạ thấp xương hàm dưới.
+Câu 96: Cơ ức - đòn - chũm khi co một bên sẽ gây ra động tác gì?
+A. Gấp đầu ra trước
+B. Ngửa đầu ra sau
+C. Nghiêng đầu về phía đối diện và xoay mặt về cùng bên
+D. Nghiêng đầu về cùng bên và xoay mặt về phía đối diện
+Đáp án: D
+Giải thích: Do đường đi chéo của cơ, khi cơ ức - đòn - chũm một bên co, nó sẽ "làm nghiêng đầu về vai cùng bên, đồng thời làm xoay mặt về phía đối diện". Khi cả hai cơ cùng co, chúng sẽ gấp cổ.
+Câu 97: Các cơ trên móng có chức năng chung là gì?
+A. Hạ xương móng và thanh quản
+B. Nâng xương móng, nâng sàn miệng hoặc hạ xương hàm dưới
+C. Chỉ hạ xương hàm dưới
+D. Xoay đầu sang bên
+Đáp án: B
+Giải thích: Các cơ trên móng (cơ hai bụng, trâm-móng, hàm-móng, cằm-móng) nối xương móng với sọ và xương hàm dưới. Khi xương hàm dưới cố định, chúng nâng xương móng và sàn miệng (quan trọng khi nuốt). Khi xương móng được cố định bởi các cơ dưới móng, chúng tham gia vào việc hạ xương hàm dưới (mở miệng).
+Câu 98: Cơ nào sau đây có hai bụng và được chi phối bởi hai dây thần kinh sọ khác nhau?
+A. Cơ vai - móng
+B. Cơ hai bụng
+C. Cơ ức - đòn - chũm
+D. Cơ chẩm - trán
+Đáp án: B
+Giải thích: Cơ hai bụng có một bụng sau và một bụng trước. "Bụng sau: thần kinh mặt; Bụng trước: thần kinh cơ hàm móng, nhánh của thần kinh huyệt răng dưới (thuộc thần kinh hàm dưới)". Đây là một đặc điểm độc đáo do nguồn gốc phôi thai khác nhau của hai bụng cơ.
+Câu 99: Tam giác cảnh chứa các thành phần quan trọng nào sau đây?
+A. Đám rối cánh tay
+B. Tuyến giáp
+C. Chỗ chia đôi của động mạch cảnh chung, tĩnh mạch cảnh trong, thần kinh lang thang
+D. Thần kinh phụ và động mạch dưới đòn
+Đáp án: C
+Giải thích: Tam giác cảnh là một vùng cực kỳ quan trọng về mặt lâm sàng. Nó chứa "đoạn cuối của động mạch cảnh chung và đoạn đầu của các động mạch cảnh trong và ngoài; các nhánh của động mạch cảnh ngoài...; thần kinh hạ thiệt...; và các thần kinh thanh quản".
+Câu 100: Các cơ lưng đích thực (cơ nội tại của lưng) như khối cơ dựng sống được chi phối bởi:
+A. Các nhánh trước của thần kinh sống
+B. Các nhánh sau của thần kinh sống
+C. Đám rối cổ
+D. Thần kinh phụ
+Đáp án: B
+Giải thích: Các cơ lưng đích thực, chịu trách nhiệm vận động cột sống, có nguồn gốc từ khối cơ cạnh trục trong thời kỳ phôi thai và "đều do các nhánh sau của thần kinh sống chi phối". Các cơ lưng không đích thực (cơ nông) thường do các nhánh trước chi phối.
+Câu 101: Khi hít vào bình thường, cơ nào đóng vai trò quan trọng nhất?
+A. Các cơ gian sườn ngoài
+B. Các cơ gian sườn trong
+C. Cơ hoành
+D. Các cơ bậc thang
+Đáp án: C
+Giải thích: Cơ hoành là cơ hô hấp chính. Khi co, vòm hoành hạ xuống, làm tăng thể tích lồng ngực theo chiều đứng và gây ra động tác hít vào. Các cơ gian sườn ngoài hỗ trợ bằng cách nâng xương sườn lên.
+Câu 102: Các sợi của cơ gian sườn ngoài chạy theo hướng nào?
+A. Chếch xuống dưới và ra trước
+B. Chếch xuống dưới và ra sau
+C. Ngang
+D. Thẳng đứng
+Đáp án: A
+Giải thích: Hướng đi của các sợi cơ gian sườn rất quan trọng để xác định chức năng của chúng. "Các sợi của chúng chạy chếch xuống dưới và ra trước từ bờ dưới xương sườn trên tới bờ trên xương sườn dưới". Hướng đi này tương tự như khi cho tay vào túi quần.
+Câu 103: Bó mạch - thần kinh gian sườn chạy ở vị trí nào trong khoang gian sườn?
+A. Bờ trên của xương sườn
+B. Giữa cơ gian sườn ngoài và cơ gian sườn trong
+C. Bờ dưới của xương sườn, trong rãnh sườn
+D. Trước cơ ngang ngực
+Đáp án: C
+Giải thích: Bó mạch - thần kinh gian sườn chạy trong rãnh sườn ở bờ dưới của xương sườn, nằm giữa lớp cơ gian sườn trong và gian sườn trong cùng. Vị trí này giúp bảo vệ chúng, nhưng cũng là mốc giải phẫu quan trọng khi thực hiện các thủ thuật như chọc dò màng phổi (cần đi sát bờ trên xương sườn dưới để tránh tổn thương).
+Câu 104: Ba cơ dẹt của thành bụng bên, từ nông vào sâu, là:
+A. Chéo bụng ngoài, ngang bụng, chéo bụng trong
+B. Thẳng bụng, chéo bụng ngoài, chéo bụng trong
+C. Chéo bụng ngoài, chéo bụng trong, ngang bụng
+D. Ngang bụng, chéo bụng trong, chéo bụng ngoài
+Đáp án: C
+Giải thích: Thành bụng bên được cấu tạo bởi ba lớp cơ dẹt có hướng sợi khác nhau để tăng cường sức mạnh. Thứ tự từ nông vào sâu là "cơ chéo bụng ngoài, cơ chéo bụng trong và cơ ngang bụng".
+Câu 105: Dưới đường cung, lá sau của bao cơ thẳng bụng được tạo nên bởi cấu trúc nào?
+A. Cân của cơ chéo bụng trong và cơ ngang bụng
+B. Chỉ có cân của cơ ngang bụng
+C. Mạc ngang
+D. Phúc mạc thành
+Đáp án: C
+Giải thích: Cấu tạo của bao cơ thẳng bụng thay đổi ở 1/4 dưới. Phía trên đường cung, lá sau được tạo bởi cân cơ chéo bụng trong và ngang bụng. "Ở 1/4 dưới thành bụng trước, cân của cả ba cơ đi trước cơ thẳng bụng... lá sau bao cơ thẳng bụng ở đoạn này do mạc ngang tạo nên".
+Câu 106: Cơ hoành có ba lỗ lớn cho các cấu trúc đi qua. Lỗ nào nằm ở vị trí cao nhất và đi qua phần gân trung tâm?
+A. Lỗ động mạch chủ
+B. Lỗ thực quản
+C. Lỗ tĩnh mạch chủ
+D. Lỗ thần kinh hoành
+Đáp án: C
+Giải thích: Lỗ tĩnh mạch chủ nằm ở ngang mức đốt sống ngực VIII-IX, cao hơn hai lỗ còn lại. Nó nằm trong phần gân trung tâm, giúp cho lòng tĩnh mạch không bị xẹp khi cơ hoành co. "Lỗ tĩnh mạch chủ... nằm ở gần trung tâm, giữa lá phải và lá trước" của gân trung tâm.
+Câu 107: Một bác sĩ X-quang đang đọc phim CT ngực-bụng. Cấu trúc nào sau đây được mong đợi sẽ đi qua cơ hoành ở ngang mức đốt sống ngực X (T10)?
+A. Động mạch chủ
+B. Tĩnh mạch chủ dưới
+C. Thực quản
+D. Ống ngực
+Đáp án: C
+Giải thích: Các lỗ của cơ hoành có vị trí tương ứng với các mức đốt sống rất hằng định. Lỗ thực quản nằm ở ngang mức đốt sống ngực X. Lỗ tĩnh mạch chủ ở T8 và lỗ động mạch chủ ở T12. 
+Câu 108: Hoành chậu hông được tạo nên chủ yếu bởi hai cơ nào?
+A. Cơ nâng hậu môn và cơ ngồi - cụt
+B. Cơ bịt trong và cơ hình quả lê
+C. Cơ ngang đáy chậu sâu và cơ thắt niệu đạo
+D. Cơ hành xốp và cơ ngồi hang
+Đáp án: A
+Giải thích: Hoành chậu hông là một sàn cơ nâng đỡ các tạng trong chậu hông. Nó "được đậy bằng cơ nâng hậu môn và cơ ngồi - cụt. Những cơ này cùng với các mạc phủ... được gọi chung là hoành chậu hông".
+Câu 109: Phần nào của cơ nâng hậu môn tạo thành một cái quai ôm quanh chỗ nối hậu môn - trực tràng và có vai trò quan trọng trong việc duy trì sự tự chủ của hậu môn?
+A. Cơ chậu - cụt
+B. Cơ mu - cụt
+C. Cơ mu - trực tràng
+D. Cơ ngồi - cụt
+Đáp án: C
+Giải thích: Cơ mu - trực tràng là phần trong cùng và dày nhất của cơ nâng hậu môn. Nó "từ xương mu chạy ra sau ôm lấy bờ sau ống hậu môn". Khi co, nó kéo góc hậu môn-trực tràng ra trước, tạo một góc nhọn giúp ngăn phân đi xuống, đóng vai trò như một cơ thắt chức năng.
+Câu 110: Cơ nào sau đây KHÔNG thuộc nhóm cơ trên móng?
+A. Cơ hàm - móng
+B. Cơ cằm - móng
+C. Cơ vai - móng
+D. Cơ trâm - móng
+Đáp án: C
+Giải thích: Cơ vai - móng là một cơ dưới móng, đi từ xương vai đến xương móng. Các cơ hàm-móng, cằm-móng, và trâm-móng đều nằm trên xương móng.
+Câu 111: Các cơ bậc thang ở cổ có mối liên quan quan trọng với các cấu trúc nào, tạo thành khe gian cơ bậc thang?
+A. Động mạch cảnh chung và tĩnh mạch cảnh trong
+B. Thần kinh lang thang và thần kinh hoành
+C. Đám rối cánh tay và động mạch dưới đòn
+D. Khí quản và thực quản
+Đáp án: C
+Giải thích: Đám rối cánh tay và động mạch dưới đòn chui ra khỏi nền cổ để đi vào nách qua khe nằm giữa cơ bậc thang trước và cơ bậc thang giữa. Đây là một mốc giải phẫu cực kỳ quan trọng trong phẫu thuật vùng cổ và gây tê đám rối cánh tay.
+Câu 112: Cơ vuông thắt lưng có động tác gì khi co một bên?
+A. Gấp thân mình
+B. Xoay thân mình
+C. Nghiêng thân mình (cột sống thắt lưng) về cùng bên
+D. Duỗi thân mình
+Đáp án: C
+Giải thích: Cơ vuông thắt lưng đi từ mào chậu đến xương sườn XII và các mỏm ngang đốt sống thắt lưng. Khi co một bên, nó kéo lồng ngực xuống hoặc nâng chậu hông lên, gây ra động tác nghiêng cột sống thắt lưng về phía đó.
+Câu 113: Đường trắng ở thành bụng trước được tạo ra bởi sự đan xen của cấu trúc nào?
+A. Các sợi cơ của cơ thẳng bụng
+B. Cân của các cơ chéo bụng và cơ ngang bụng hai bên
+C. Mạc ngang và phúc mạc
+D. Dây chằng bẹn
+Đáp án: B
+Giải thích: Đường trắng là một đường đan gân ở đường giữa bụng. Nó được tạo nên khi "Cân của ba cơ (chéo ngoài, chéo trong, ngang bụng) dính liền với nhau và với cân của ba cơ bên đối diện tại đường giữa - trước".
+Câu 114: Thần kinh nào chi phối vận động cho cơ hoành?
+A. Các thần kinh gian sườn
+B. Thần kinh lang thang (X)
+C. Thần kinh hoành (C3, C4, C5)
+D. Thân giao cảm
+Đáp án: C
+Giải thích: Cơ hoành được chi phối vận động bởi thần kinh hoành, xuất phát từ các rễ cổ C3, C4, C5.
+Câu 115: Cơ nào sau đây thuộc lớp sâu của các cơ đáy chậu và tạo nên hoành niệu-dục?
+A. Cơ hành xốp
+B. Cơ ngồi hang
+C. Cơ ngang đáy chậu nông
+D. Cơ ngang đáy chậu sâu
+Đáp án: D
+Giải thích: Các cơ đáy chậu được chia thành lớp nông và sâu. "Các cơ của lớp sâu của đáy chậu là cơ ngang đáy chậu sâu và cơ thắt niệu đạo ngoài". Các cơ này cùng với mạc của chúng tạo nên hoành niệu-dục.
+Câu 116: Khi một bệnh nhân bị tổn thương thần kinh phụ (XI), họ sẽ bị yếu hoặc liệt cơ nào?
+A. Cơ ức - đòn - chũm và cơ thang
+B. Các cơ dưới móng
+C. Các cơ nhai
+D. Các cơ lưỡi
+Đáp án: A
+Giải thích: Thần kinh phụ là thần kinh vận động chính cho cơ thang và cơ ức - đòn - chũm. Tổn thương thần kinh này sẽ gây yếu động tác nâng vai, xoay đầu và có thể gây xệ vai.
+Câu 117: Cơ nào sau đây có tác dụng kéo góc miệng lên trên và ra ngoài khi cười?
+A. Cơ cười 
+B. Cơ gò má lớn
+C. Cơ nâng góc miệng
+D. Cơ hạ góc miệng
+Đáp án: B
+Giải thích: Cơ gò má lớn là cơ chính tạo nên nụ cười. Động tác của nó là "Kéo góc miệng lên trên và ra ngoài khi cười". Cơ cười thực ra chỉ kéo góc miệng sang bên.
+Câu 118: Lá trước khí quản của mạc cổ sâu bao bọc cấu trúc nào?
+A. Các cơ bậc thang
+B. Tuyến giáp
+C. Cơ ức - đòn - chũm
+D. Các mạch cảnh
+Đáp án: B
+Giải thích: Mạc cổ sâu có 3 lá. "Lá trước khí quản tạo nên một bao mạc cho tuyến giáp".
+Câu 119: Cơ nào sau đây có tác dụng nâng xương vai?
+A. Cơ ngực bé
+B. Phần trên của cơ thang và cơ nâng vai
+C. Cơ răng trước
+D. Cơ lưng rộng
+Đáp án: B
+Giải thích: Động tác nâng xương vai (nhún vai) được thực hiện bởi phần trên của cơ thang ("các sợi trên nâng xương vai") và cơ nâng vai.
+Câu 120: Cơ nào sau đây có tác dụng duỗi, khép và xoay trong cánh tay, và được mệnh danh là "cơ lưng rộng nhỏ"?
+A. Cơ tròn bé
+B. Cơ dưới gai
+C. Cơ tròn lớn
+D. Cơ dưới vai
+Đáp án: C
+Giải thích: Cơ tròn lớn có cùng các động tác với cơ lưng rộng (duỗi, khép, xoay trong cánh tay) và thường hoạt động cùng với cơ này. 
+Câu 121: Cơ nào sau đây có tác dụng làm căng đường trắng?
+A. Cơ thẳng bụng
+B. Cơ ngang bụng
+C. Cơ tháp
+D. Cơ chéo bụng ngoài
+Đáp án: C
+Giải thích: Cơ tháp là một cơ nhỏ, hình tam giác nằm ở phía trước phần dưới của cơ thẳng bụng. Chức năng của nó là "Làm căng đường trắng".
+Câu 122: Cơ nào sau đây có tác dụng gấp cột sống thắt lưng và ép các tạng bụng?
+A. Cơ vuông thắt lưng
+B. Khối cơ dựng sống
+C. Cơ thẳng bụng
+D. Cơ lưng rộng
+Đáp án: C
+Giải thích: Cơ thẳng bụng là cơ chính thực hiện động tác gấp thân mình ra trước (gập bụng). Nó cũng tham gia vào việc nén ép các tạng trong ổ bụng. Động tác của nó là "Gấp cột sống, nhất là đoạn thắt lưng, và làm căng cột sống".
+Câu 123: Cơ nào sau đây có nguyên ủy từ đường gáy trên của xương chẩm và mỏm gai của tất cả các đốt sống cổ và ngực?
+A. Cơ lưng rộng
+B. Cơ thang
+C. Khối cơ dựng sống
+D. Cơ gối đầu
+Đáp án: B
+Giải thích: Cơ thang là một cơ rất rộng ở vùng lưng trên và cổ sau, có nguyên ủy trải dài từ "Đường gáy trên của xương chẩm, mỏm gai của tất cả các đốt sống cổ và ngực".
+Câu 124: Cơ nào sau đây có tác dụng kéo lông mày xuống dưới và làm nhăn da trán theo chiều dọc (cau mày)?
+A. Cơ cao
+B. Bụng trán cơ chẩm - trán
+C. Cơ cau mày
+D. Cơ vòng mắt
+Đáp án: C
+Giải thích: Cơ cau mày có tác dụng "Kéo lông mày xuống dưới và vào trong, làm nhăn da trán theo chiều dọc (cau mày)".
+Câu 125: Dây chằng cung giữa của cơ hoành bắt ngang qua trước cấu trúc nào?
+A. Tĩnh mạch chủ dưới
+B. Thực quản
+C. Động mạch chủ
+D. Thân giao cảm
+Đáp án: C
+Giải thích: Dây chằng cung giữa được tạo bởi sự gặp nhau của hai trụ cơ hoành. Nó "vắt ngang trước động mạch chủ" để tạo nên lỗ động mạch chủ.
+Câu 126: Cơ nào sau đây có tác dụng duỗi đốt xa của ngón tay cái?
+A. Cơ duỗi ngón cái ngắn
+B. Cơ duỗi ngón cái dài
+C. Cơ giạng ngón cái dài
+D. Cơ duỗi ngón trỏ
+Đáp án: B
+Giải thích: Cơ duỗi ngón cái dài có gân đi vòng qua củ Lister của xương quay và bám vào nền đốt xa ngón cái, do đó nó là cơ duy nhất có thể duỗi khớp gian đốt ngón của ngón cái. Động tác của nó là "Duỗi đốt xa ngón cái...".
+Câu 127: Một bệnh nhân bị vết thương ở cổ tay, tổn thương thần kinh trụ. Bệnh nhân sẽ bị yếu hoặc mất động tác nào sau đây ở bàn tay?
+A. Đối chiếu ngón cái
+B. Gấp các ngón II và III
+C. Giạng và khép các ngón
+D. Duỗi các ngón
+Đáp án: C
+Giải thích: Thần kinh trụ chi phối cho tất cả các cơ gian cốt (cơ thực hiện động tác giạng và khép các ngón) và các cơ giun III, IV. Do đó, tổn thương thần kinh trụ sẽ gây mất khả năng này, dẫn đến dấu hiệu "bàn tay vuốt trụ".
+Câu 128: Cơ nào sau đây có tác dụng chính là ngửa cẳng tay và nằm ở lớp sâu vùng cẳng tay sau?
+A. Cơ sấp tròn
+B. Cơ sấp vuông
+C. Cơ ngửa
+D. Cơ nhị đầu cánh tay
+Đáp án: C
+Giải thích: Cơ ngửa là một cơ nằm sâu ở phần trên cẳng tay sau, quấn quanh 1/3 trên xương quay. Chức năng chính của nó là "Ngửa cẳng tay tại các khớp quay - trụ". Cơ nhị đầu cánh tay cũng là một cơ ngửa mạnh nhưng nằm ở cánh tay.
+Câu 129: Cơ nào sau đây KHÔNG bám vào mỏm quạ của xương vai?
+A. Cơ ngực bé
+B. Đầu ngắn cơ nhị đầu cánh tay
+C. Cơ quạ - cánh tay
+D. Cơ dưới đòn
+Đáp án: D
+Giải thích: Mỏm quạ là nơi bám của ba cơ: cơ ngực bé, đầu ngắn cơ nhị đầu cánh tay, và cơ quạ - cánh tay. Cơ dưới đòn bám vào mặt dưới xương đòn.
+Câu 130: Cơ nào sau đây có tác dụng gấp đốt giữa của các ngón tay II-V?
+A. Cơ gấp các ngón tay nông
+B. Cơ gấp các ngón tay sâu
+C. Các cơ giun
+D. Các cơ gian cốt gan tay
+Đáp án: A
+Giải thích: Cơ gấp các ngón tay nông có 4 gân bám vào nền đốt giữa của các ngón II-V, do đó tác dụng của nó là gấp đốt giữa (khớp gian đốt gần) và đốt gần.
+Câu 131: Cơ nào sau đây có tác dụng gấp đốt xa của các ngón tay II-V?
+A. Cơ gấp các ngón tay nông
+B. Cơ gấp các ngón tay sâu
+C. Các cơ giun
+D. Các cơ gian cốt gan tay
+Đáp án: B
+Giải thích: Cơ gấp các ngón tay sâu có gân đi xuyên qua gân của cơ gấp nông để bám vào nền đốt xa, do đó nó có tác dụng gấp đốt xa (khớp gian đốt xa) và các khớp khác của ngón tay.
+Câu 132: Cơ nào sau đây có tác dụng duỗi cẳng tay tại khớp khuỷu?
+A. Cơ nhị đầu cánh tay
+B. Cơ cánh tay
+C. Cơ tam đầu cánh tay và cơ khuỷu
+D. Cơ cánh tay quay
+Đáp án: C
+Giải thích: Động tác duỗi cẳng tay được thực hiện bởi các cơ ở ngăn sau cánh tay và cẳng tay. Cơ chính là cơ tam đầu cánh tay, được hỗ trợ bởi cơ khuỷu.
+Câu 133: Cơ nào sau đây KHÔNG thuộc nhóm cơ đai xoay?
+A. Cơ trên gai
+B. Cơ dưới gai
+C. Cơ tròn bé
+D. Cơ tròn lớn
+Đáp án: D
+Giải thích: Nhóm cơ đai xoay bao gồm 4 cơ: trên gai, dưới gai, tròn bé và dưới vai. Cơ tròn lớn nằm ngay dưới cơ tròn bé nhưng không phải là một phần của đai xoay; nó có chức năng và chi phối thần kinh khác.
+Câu 134: Thần kinh nào chi phối cho cơ trên gai và cơ dưới gai?
+A. Thần kinh nách
+B. Thần kinh trên vai
+C. Thần kinh dưới vai
+D. Thần kinh ngực dài
+Đáp án: B
+Giải thích: Thần kinh trên vai xuất phát từ thân trên đám rối cánh tay, đi qua khuyết vai để chi phối cho cơ trên gai, sau đó đi vòng qua gai vai để chi phối cho cơ dưới gai.
+Câu 135: Cơ nào sau đây có tác dụng giạng xương vai (kéo xương vai ra trước và ra ngoài)?
+A. Cơ trám
+B. Cơ thang (các sợi giữa)
+C. Cơ răng trước
+D. Cơ lưng rộng
+Đáp án: C
+Giải thích: Cơ răng trước có tác dụng chính là "Giạng xương vai và xoay xương vai lên trên". Nó kéo xương vai ra trước quanh lồng ngực, như trong động tác đấm.
+Câu 136: Cơ nào sau đây có tác dụng khép và xoay trong cánh tay, và tạo nên thành trước của nách?
+A. Cơ delta
+B. Cơ ngực lớn
+C. Cơ dưới vai
+D. Cơ răng trước
+Đáp án: B
+Giải thích: Cơ ngực lớn là một cơ lớn, hình quạt ở thành ngực trước. Nó là cơ chính tạo thành trước của nách và có động tác "Khép và xoay trong cánh tay".
+Câu 137: Cơ nào sau đây có tác dụng chính là gấp và nghiêng ngoài bàn chân?
+A. Cơ chày trước
+B. Cơ chày sau
+C. Cơ mác dài
+D. Cơ mác ba
+Đáp án: D
+Giải thích: Cơ mác ba là một phần của cơ duỗi các ngón chân dài, nhưng gân của nó bám vào nền xương đốt bàn V. Do vị trí bám tận này, nó có tác dụng "Gấp mu chân và nghiêng bàn chân ra ngoài".
+Câu 138: Cơ nào sau đây có tác dụng chính là gấp gan chân và nghiêng trong bàn chân?
+A. Cơ chày trước
+B. Cơ chày sau
+C. Cơ mác dài
+D. Cơ dép
+Đáp án: B
+Giải thích: Cơ chày sau là cơ sâu nhất ở ngăn sau cẳng chân. Gân của nó đi sau mắt cá trong và bám vào nhiều xương ở gan chân, giúp thực hiện động tác "Gấp gan chân và nghiêng trong bàn chân" và nâng đỡ vòm chân.
+Câu 139: Một bệnh nhân bị vết thương đâm vào vùng mông, gây tổn thương thần kinh mông dưới. Bệnh nhân sẽ gặp khó khăn nhất khi thực hiện động tác nào?
+A. Đứng trên một chân
+B. Đi bộ trên mặt phẳng
+C. Đứng dậy từ ghế hoặc leo cầu thang
+D. Ngồi vắt chéo chân
+Đáp án: C
+Giải thích: Thần kinh mông dưới chi phối cho cơ mông lớn, cơ duỗi đùi mạnh nhất. Động tác này đặc biệt quan trọng khi cần lực mạnh để chống lại trọng lực, như khi đứng dậy từ tư thế ngồi sâu hoặc leo cầu thang. Tổn thương thần kinh này sẽ làm yếu động tác duỗi hông một cách rõ rệt.
+Câu 140: Cơ nào sau đây có tác dụng gấp đùi, giạng đùi, xoay ngoài đùi và gấp cẳng chân, cho phép thực hiện tư thế ngồi của thợ may?
+A. Cơ thon
+B. Cơ may
+C. Cơ thẳng đùi
+D. Cơ căng mạc đùi
+Đáp án: B
+Giải thích: Cơ may là cơ dài nhất cơ thể, có đường đi chéo từ gai chậu trước trên xuống mặt trong gối. Do đường đi này, nó có thể thực hiện một loạt các động tác: "Gấp đùi và cẳng chân; giúp giạng và xoay ngoài đùi", tương ứng với tư thế ngồi vắt chéo chân của thợ may ngày xưa.
+Câu 141: Cơ nào sau đây là cơ nông nhất ở vùng cẳng tay trước, có gân có thể không có ở một số người?
+A. Cơ gấp cổ tay quay
+B. Cơ gấp cổ tay trụ
+C. Cơ sấp tròn
+D. Cơ gan tay dài
+Đáp án: D
+Giải thích: Cơ gan tay dài là một cơ nhỏ, nông, có gân dễ dàng nhìn thấy ở giữa cổ tay khi gấp cổ tay và đối chiếu ngón cái với ngón út. Cơ này không có ở khoảng 15% dân số và sự thiếu vắng nó không gây ảnh hưởng chức năng đáng kể.
+Câu 142: Cơ nào sau đây có tác dụng hạ và đưa xương đòn ra trước?
+A. Cơ thang (phần dưới)
+B. Cơ dưới đòn
+C. Cơ ngực bé
+D. Cơ ức - đòn - chũm
+Đáp án: B
+Giải thích: Cơ dưới đòn là một cơ nhỏ đi từ xương sườn I đến mặt dưới xương đòn. Chức năng của nó là "Hạ và đưa xương đòn ra trước; cố định đai ngực".
+Câu 143: Cơ nào sau đây có tác dụng duỗi đầu khi co hai bên và nâng xương vai khi co một bên (phần trên)?
+A. Cơ nâng vai
+B. Cơ thang
+C. Cơ ức - đòn - chũm
+D. Cơ gối đầu
+Đáp án: B
+Giải thích: Cơ thang có các chức năng phức tạp tùy thuộc vào phần nào của cơ co. "Các sợi trên nâng xương vai và duỗi đầu; các sợi giữa khép xương vai; các sợi dưới hạ xương vai".
+Câu 144: Cơ nào sau đây có tác dụng nâng môi trên và làm lộ các răng hàm trên?
+A. Cơ nâng môi trên
+B. Cơ gò má lớn
+C. Cơ gò má nhỏ
+D. Cơ nâng góc miệng
+Đáp án: C
+Giải thích: Cơ gò má nhỏ có tác dụng "Nâng môi trên, làm lộ các răng hàm trên", góp phần vào nụ cười hở lợi hoặc biểu cảm khinh bỉ.
+Câu 145: Cơ nào sau đây có tác dụng nâng và làm nhăn da cằm?
+A. Cơ hạ môi dưới
+B. Cơ hạ góc miệng
+C. Cơ cằm
+D. Cơ vòng miệng
+Đáp án: C
+Giải thích: Cơ cằm có tác dụng "Nâng và đưa môi dưới ra trước, nâng và làm nhăn da cằm", tạo ra biểu cảm nghi ngờ hoặc khi sắp khóc.
+Câu 146: Cơ nào sau đây thuộc nhóm cơ dưới móng và có hai bụng được nối với nhau bằng một gân trung gian?
+A. Cơ ức - móng
+B. Cơ giáp - móng
+C. Cơ vai - móng
+D. Cơ ức - giáp
+Đáp án: C
+Giải thích: Cơ vai - móng là một cơ đặc biệt trong nhóm cơ dưới móng, "có hai bụng" (bụng trên và bụng dưới) được nối với nhau bằng một gân trung gian nằm sau cơ ức đòn chũm.
+Câu 147: Cơ nào sau đây tạo nên sàn của tam giác dưới hàm dưới?
+A. Cơ cằm - lưỡi và cơ móng - lưỡi
+B. Cơ hàm - móng và cơ móng - lưỡi
+C. Cơ hai bụng và cơ trâm - móng
+D. Cơ ức - móng và cơ giáp - móng
+Đáp án: B
+Giải thích: Sàn của tam giác dưới hàm dưới (hay tam giác hai bụng) "do cơ hàm móng và cơ móng lưỡi tạo nên".
+Câu 148: Cơ răng sau trên và cơ răng sau dưới có chức năng gì?
+A. Vận động cột sống
+B. Vận động xương vai
+C. Hỗ trợ hô hấp (nâng và hạ xương sườn)
+D. Giữ vững cột sống
+Đáp án: C
+Giải thích: Các cơ răng sau được xếp vào nhóm cơ lưng không đích thực. Cơ răng sau trên nâng các xương sườn trên (hỗ trợ hít vào), và cơ răng sau dưới hạ các xương sườn dưới (hỗ trợ thở ra gắng sức).
+Câu 149: Cơ nào sau đây tạo thành một cái quai cơ bao quanh âm đạo ở nữ giới và có vai trò như cơ thắt?
+A. Cơ mu - cụt
+B. Cơ mu - âm đạo
+C. Cơ hành xốp
+D. Cơ ngồi hang
+Đáp án: B
+Giải thích: Cơ mu - âm đạo là một phần của cơ mu - cụt (thuộc cơ nâng hậu môn). Các sợi của nó đi từ xương mu và tạo thành một cái quai bao quanh âm đạo, có vai trò như một cơ thắt, giúp hỗ trợ và làm khít âm đạo.
+Câu 150: Thể đáy chậu là một cấu trúc xơ-cơ trung tâm quan trọng ở đáy chậu, là nơi hội tụ của nhiều cơ. Cấu trúc này nằm ở đâu?
+A. Giữa âm vật và niệu đạo (ở nữ)
+B. Giữa hậu môn và xương cụt
+C. Giữa gốc dương vật và bìu (ở nam)
+D. Giữa ống hậu môn và hoành niệu-dục
+Đáp án: D
+Giải thích: Thể đáy chậu là một khối xơ-cơ nằm ở đường giữa của đáy chậu, tại điểm giao nhau của tam giác hậu môn và tam giác niệu-dục. Nó nằm giữa ống hậu môn ở phía sau và hành xốp (ở nam) hoặc âm đạo (ở nữ) ở phía trước. Đây là nơi bám của nhiều cơ đáy chậu và có vai trò quan trọng trong việc nâng đỡ sàn chậu.
+`;
+
+        function parseQuizData(text) {
+            const lines = text.split('\n').map(l => l.replace('\r', '').trim()).filter(l => l);
+            const questions = [];
+            let currentQ = null;
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                if (line.startsWith('Câu ')) {
+                    if (currentQ && currentQ.options.A && currentQ.answer) {
+                        questions.push(currentQ);
+                    }
+                    const numMatch = line.match(/Câu (\d+):/);
+                    const numMatchAlt = line.match(/Câu (\d+)\./);
+                    const id = numMatch ? numMatch[1] : (numMatchAlt ? numMatchAlt[1] : (questions.length + 1).toString());
+                    const qText = line.substring(line.indexOf(numMatch ? ':' : '.') + 1).trim();
+                    currentQ = { id, question: qText, options: {}, answer: '' };
+                } else if (line.startsWith('A. ') && currentQ) {
+                    currentQ.options['A'] = line.substring(3).trim();
+                } else if (line.startsWith('B. ') && currentQ) {
+                    currentQ.options['B'] = line.substring(3).trim();
+                } else if (line.startsWith('C. ') && currentQ) {
+                    currentQ.options['C'] = line.substring(3).trim();
+                } else if (line.startsWith('D. ') && currentQ) {
+                    currentQ.options['D'] = line.substring(3).trim();
+                } else if (line.startsWith('Đáp án:') && currentQ) {
+                    currentQ.answer = line.replace('Đáp án:', '').trim();
+                } else if (currentQ && !currentQ.options['A'] && !line.startsWith('Giải thích') && !line.startsWith('Phần')) {
+                    currentQ.question += ' ' + line;
+                }
+            }
+            if (currentQ && currentQ.options.A && currentQ.answer) {
+                questions.push(currentQ);
+            }
+            return questions;
+        }
+
+        function App() {
+            const [appState, setAppState] = useState('intro');
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [flagged, setFlagged] = useState(new Set());
+            const [timeRemaining, setTimeRemaining] = useState(135 * 60);
+            const [showMatrix, setShowMatrix] = useState(false);
+            const [isPaused, setIsPaused] = useState(false);
+
+            useEffect(() => {
+                const parsed = parseQuizData(rawQuizData);
+                setQuestions(parsed);
+            }, []);
+
+            useEffect(() => {
+                let timer;
+                if (appState === 'quiz' && !isPaused && timeRemaining > 0) {
+                    timer = setInterval(() => {
+                        setTimeRemaining(prev => prev - 1);
+                    }, 1000);
+                } else if (timeRemaining <= 0 && appState === 'quiz') {
+                    submitQuiz();
+                }
+                return () => clearInterval(timer);
+            }, [appState, timeRemaining, isPaused]);
+
+            const formatTime = (seconds) => {
+                const h = Math.floor(seconds / 3600);
+                const m = Math.floor((seconds % 3600) / 60);
+                const s = seconds % 60;
+                if (h > 0) return h + ":" + m.toString().padStart(2, '0') + ":" + s.toString().padStart(2, '0');
+                return m.toString().padStart(2, '0') + ":" + s.toString().padStart(2, '0');
+            };
+
+            const startQuiz = () => {
+                setAppState('quiz');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(135 * 60);
+                setCurrentIndex(0);
+                setIsPaused(false);
+            };
+
+            const restartQuiz = () => {
+                setAppState('intro');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(135 * 60);
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                setIsPaused(false);
+            };
+
+            const submitQuiz = () => {
+                setAppState('result');
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                setIsPaused(false);
+            };
+
+            const togglePause = () => {
+                if (appState === 'quiz') {
+                    setIsPaused(!isPaused);
+                }
+            };
+
+            const toggleFlag = () => {
+                const newFlagged = new Set(flagged);
+                if (newFlagged.has(currentIndex)) {
+                    newFlagged.delete(currentIndex);
+                } else {
+                    newFlagged.add(currentIndex);
+                }
+                setFlagged(newFlagged);
+            };
+
+            const handleSelectAnswer = (optionKey) => {
+                if (appState !== 'quiz') return;
+                if (answers[currentIndex]) return;
+                setAnswers(prev => ({
+                    ...prev,
+                    [currentIndex]: optionKey
+                }));
+            };
+
+            const calculateScore = () => {
+                let correct = 0;
+                questions.forEach((q, index) => {
+                    if (answers[index] === q.answer) correct++;
+                });
+                return correct;
+            };
+
+            if (appState === 'intro') {
+                return (
+                    <div className="min-h-screen bg-red-50 text-slate-900 flex flex-col items-center justify-center p-4">
+                        <div className="max-w-2xl w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-red-100">
+                            <div className="bg-red-700 p-8 flex flex-col items-center text-white">
+                                <div className="bg-white/20 p-5 rounded-full mb-4">
+                                    <i className="fa-solid fa-heartbeat text-5xl text-red-50"></i>
+                                </div>
+                                <h1 className="text-2xl md:text-3xl font-bold text-center mb-2">PHẦN 1 CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU HỆ CƠ</h1>
+                                <p className="text-red-100 text-lg font-medium">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                            </div>
+                            <div className="p-8">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div className="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                        <div className="bg-blue-100 p-3 rounded-lg text-blue-600"><i className="fa-solid fa-list-check text-2xl"></i></div>
+                                        <div>
+                                            <p className="text-sm text-slate-500 font-medium">Tổng số câu hỏi</p>
+                                            <p className="text-xl font-bold text-slate-800">{questions.length} câu</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                        <div className="bg-orange-100 p-3 rounded-lg text-orange-600"><i className="fa-solid fa-clock text-2xl"></i></div>
+                                        <div>
+                                            <p className="text-sm text-slate-500 font-medium">Thời gian làm bài</p>
+                                            <p className="text-xl font-bold text-slate-800">135 Phút</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="bg-red-50 rounded-xl p-5 mb-8 border border-red-100 flex items-start gap-4 text-red-800">
+                                    <i className="fa-solid fa-circle-exclamation shrink-0 mt-1 text-xl"></i>
+                                    <div className="text-sm">
+                                        <p className="font-semibold mb-1">Quy chế thi:</p>
+                                        <ul className="list-disc pl-5 space-y-1">
+                                            <li>Mỗi câu hỏi chỉ có 1 phương án đúng duy nhất.</li>
+                                            <li>Bạn có thể chọn đánh dấu (Flag) những câu chưa chắc chắn để xem lại.</li>
+                                            <li>Hệ thống sẽ tự động thu bài khi hết giờ. Điểm được tính trên số câu đúng.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <button 
+                                    onClick={startQuiz}
+                                    disabled={questions.length === 0}
+                                    className="w-full bg-red-600 hover:bg-red-700 text-white text-lg font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-red-600/30 flex items-center justify-center gap-3 disabled:opacity-50"
+                                >
+                                    <i className="fa-solid fa-play text-2xl"></i>
+                                    Bắt Đầu Làm Bài Ngay
+                                </button>
+                                <div className="mt-6 text-center text-slate-400 text-sm font-medium">
+                                    TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const currentQ = questions[currentIndex];
+            const isResult = appState === 'result';
+
+            return (
+                <div className="min-h-screen bg-red-50 flex flex-col md:flex-row">
+                    
+                    {showMatrix && (
+                        <div className="fixed inset-0 bg-slate-900/50 z-20 md:hidden" onClick={() => setShowMatrix(false)}></div>
+                    )}
+
+                    <aside className={
+                        "fixed md:sticky top-0 right-0 h-screen w-80 bg-white border-l border-slate-200 shadow-2xl md:shadow-none z-30 " +
+                        "flex flex-col transition-transform duration-300 ease-in-out " +
+                        (showMatrix ? "translate-x-0 " : "translate-x-full md:translate-x-0 ") +
+                        "md:order-2"
+                    }>
+                        <div className="p-5 border-b border-slate-100 bg-white flex justify-between items-center">
+                            <h2 className="font-bold text-slate-800 flex items-center gap-2">
+                                <i className="fa-solid fa-book-open text-xl text-red-600"></i>
+                                Danh sách câu hỏi
+                            </h2>
+                            <button className="md:hidden text-slate-400" onClick={() => setShowMatrix(false)}>
+                                <i className="fa-solid fa-circle-xmark text-2xl"></i>
+                            </button>
+                        </div>
+                        
+                        <div className="flex-1 overflow-y-auto p-4">
+                            <div className="grid grid-cols-5 gap-2">
+                                {questions.map((q, i) => {
+                                    let btnStyle = "bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200";
+                                    const hasAnswered = !!answers[i];
+                                    const isCorrect = answers[i] === q.answer;
+                                    
+                                    if (isResult || hasAnswered) {
+                                        if (!hasAnswered) btnStyle = "bg-slate-100 text-slate-400 border-dashed border-slate-300";
+                                        else if (isCorrect) btnStyle = "bg-green-100 text-green-700 border-green-300";
+                                        else btnStyle = "bg-red-100 text-red-700 border-red-300";
+                                        
+                                        if (currentIndex === i && !isResult) btnStyle += " ring-2 ring-red-500 ring-offset-2";
+                                    } else {
+                                        if (currentIndex === i) btnStyle = "bg-red-600 text-white shadow-md";
+                                    }
+
+                                    if (flagged.has(i)) btnStyle += " ring-2 ring-orange-500 ring-offset-1";
+
+                                    return (
+                                        <button
+                                            key={i}
+                                            onClick={() => {
+                                                setCurrentIndex(i);
+                                                if(window.innerWidth < 768) setShowMatrix(false);
+                                            }}
+                                            className={"h-10 w-full rounded-lg text-sm font-semibold transition-all " + btnStyle}
+                                        >
+                                            {q.id}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        <div className="p-5 bg-slate-50 border-t border-slate-200">
+                            {!isResult ? (
+                                <React.Fragment>
+                                    <div className="flex items-center gap-3 text-sm text-slate-600 mb-4 flex-wrap">
+                                        <div className="flex items-center gap-1"><div className="w-4 h-4 rounded-full bg-red-100 border border-red-300"></div> Đã làm</div>
+                                        <div className="flex items-center gap-1"><div className="w-4 h-4 rounded-full bg-slate-100 border border-slate-200"></div> Chưa làm</div>
+                                        <div className="flex items-center gap-1"><div className="w-4 h-4 rounded-full bg-slate-100 ring-2 ring-orange-400"></div> Cờ</div>
+                                    </div>
+                                    <button 
+                                        onClick={submitQuiz}
+                                        className="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors"
+                                    >
+                                        <i className="fa-solid fa-paper-plane text-lg"></i> Nộp Bài Thi
+                                    </button>
+                                </React.Fragment>
+                            ) : (
+                                <button 
+                                    onClick={restartQuiz}
+                                    className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors"
+                                >
+                                    <i className="fa-solid fa-rotate-right text-lg"></i> Làm Lại Bài Thi
+                                </button>
+                            )}
+                        </div>
+                    </aside>
+
+                    <main className="flex-1 flex flex-col h-screen overflow-y-auto md:order-1 relative">
+                        <header className="bg-white px-6 py-4 shadow-sm sticky top-0 z-10 flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <div className="bg-red-100 p-2 rounded-lg text-red-700 hidden sm:block">
+                                    <i className="fa-solid fa-heartbeat text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h1 className="font-bold text-slate-800 line-clamp-1">PHẦN 1 CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU HỆ CƠ</h1>
+                                    <p className="text-xs text-slate-500">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-4">
+                                {!isResult && (
+                                    <React.Fragment>
+                                        <div className="flex items-center gap-2 bg-slate-100 px-4 py-2 rounded-full font-mono text-slate-700 border border-slate-200">
+                                            <i className={"fa-solid fa-clock text-lg " + (timeRemaining < 300 ? "text-red-500 animate-pulse" : "text-slate-500")}></i>
+                                            <span className={timeRemaining < 300 ? "text-red-600 font-bold" : "font-semibold"}>
+                                                {formatTime(timeRemaining)}
+                                            </span>
+                                        </div>
+                                        <button 
+                                            onClick={togglePause}
+                                            className={"p-2 rounded-full transition-colors w-10 h-10 flex items-center justify-center border " + (isPaused ? "bg-red-100 text-red-600 border-red-300 animate-pulse" : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200")}
+                                            title={isPaused ? "Tiếp tục" : "Tạm dừng"}
+                                        >
+                                            <i className={"fa-solid " + (isPaused ? "fa-play" : "fa-pause")}></i>
+                                        </button>
+                                    </React.Fragment>
+                                )}
+                                <button 
+                                    className="md:hidden bg-red-100 text-red-700 p-2 rounded-lg"
+                                    onClick={() => setShowMatrix(true)}
+                                >
+                                    <i className="fa-solid fa-list-check text-xl"></i>
+                                </button>
+                            </div>
+                        </header>
+
+                        <div className="flex-1 p-4 sm:p-8 max-w-4xl mx-auto w-full">
+                            
+                            {isPaused && appState === 'quiz' ? (
+                                <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 sm:p-12 text-center animate-in fade-in flex flex-col items-center justify-center min-h-[50vh]">
+                                    <div className="bg-red-50 p-6 rounded-full mb-6">
+                                        <i className="fa-solid fa-pause text-5xl text-red-500"></i>
+                                    </div>
+                                    <h2 className="text-2xl font-bold text-slate-800 mb-4">Bài thi đang tạm dừng</h2>
+                                    <p className="text-slate-500 mb-8 max-w-md mx-auto">Thời gian đã được dừng lại. Đề thi được ẩn đi để đảm bảo tính công bằng trong lúc bạn tạm nghỉ.</p>
+                                    <button 
+                                        onClick={togglePause}
+                                        className="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-xl flex items-center gap-2 transition-all shadow-lg hover:shadow-red-500/30"
+                                    >
+                                        <i className="fa-solid fa-play text-xl"></i> Tiếp Tục Làm Bài
+                                    </button>
+                                </div>
+                            ) : (
+                                <React.Fragment>
+                                    {isResult && currentIndex === 0 && (
+                                        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8 text-center animate-in fade-in slide-in-from-bottom-4">
+                                            <i className="fa-solid fa-shield-halved text-6xl mx-auto text-red-500 mb-4 block"></i>
+                                            <h2 className="text-2xl font-bold text-slate-800 mb-4">Đã Hoàn Thành Bài Thi!</h2>
+                                            
+                                            <div className="mb-8 inline-block bg-gradient-to-r from-red-50 to-orange-50 text-red-800 px-6 py-4 rounded-2xl border border-red-100 shadow-sm">
+                                                <p className="font-bold text-lg">🎉 Chúc mừng bạn đã hoàn thành bài test!</p>
+                                                <p className="text-red-600 font-medium mt-1">Bạn đã rất nỗ lực luyện tập, hãy cố gắng phát huy nhé.</p>
+                                            </div>
+
+                                            <div className="flex justify-center items-end gap-2 mb-6">
+                                                <span className="text-6xl font-black text-red-600">{calculateScore()}</span>
+                                                <span className="text-2xl font-bold text-slate-400 mb-2">/ {questions.length}</span>
+                                            </div>
+                                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 justify-center max-w-2xl mx-auto">
+                                                <div className="text-center bg-green-50 p-3 rounded-xl">
+                                                    <p className="text-sm text-slate-500">Số câu đúng</p>
+                                                    <p className="text-2xl font-bold text-green-600">{calculateScore()}</p>
+                                                </div>
+                                                <div className="text-center bg-red-50 p-3 rounded-xl border border-red-100">
+                                                    <p className="text-sm text-slate-500">Số câu sai</p>
+                                                    <p className="text-2xl font-bold text-red-600">{Object.keys(answers).length - calculateScore()}</p>
+                                                </div>
+                                                <div className="text-center bg-slate-50 p-3 rounded-xl">
+                                                    <p className="text-sm text-slate-500">Chưa làm</p>
+                                                    <p className="text-2xl font-bold text-slate-400">{questions.length - Object.keys(answers).length}</p>
+                                                </div>
+                                                <div className="text-center bg-orange-50 p-3 rounded-xl border border-orange-200">
+                                                    <p className="text-sm text-slate-500">Đã đánh dấu</p>
+                                                    <p className="text-2xl font-bold text-orange-500">{flagged.size}</p>
+                                                </div>
+                                            </div>
+                                            <div className="mt-8 pt-8 border-t border-slate-100">
+                                                <p className="text-slate-600 mb-4 font-medium">Bạn có thể xem giải thích đáp án chi tiết ở bản PDF được TEAMDRCAT biên soạn</p>
+                                                <button 
+                                                    onClick={restartQuiz}
+                                                    className="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-bold transition-colors"
+                                                >
+                                                    <i className="fa-solid fa-rotate-right text-lg"></i> Làm lại bài thi
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+
+                            {currentQ && (
+                                <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                                    <div className="bg-red-50/50 px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                                        <span className="font-bold text-red-800 text-lg">
+                                            Câu {currentQ.id} <span className="text-red-600/50 font-normal text-sm ml-1">({currentIndex + 1}/{questions.length})</span>
+                                        </span>
+                                        
+                                        <div className="flex items-center gap-3">
+                                            <button 
+                                                onClick={toggleFlag}
+                                                className={"flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors " + (flagged.has(currentIndex) ? "bg-orange-100 text-orange-700 hover:bg-orange-200" : "text-slate-500 hover:bg-slate-100")}
+                                            >
+                                                <i className={"fa-solid fa-flag text-base " + (flagged.has(currentIndex) ? "text-orange-500" : "")}></i> 
+                                                <span className="hidden sm:inline">{flagged.has(currentIndex) ? 'Đã đánh dấu' : 'Đánh dấu'}</span>
+                                            </button>
+
+                                            {(isResult || !!answers[currentIndex]) && (
+                                                <span className={"px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1 " + (answers[currentIndex] === currentQ.answer ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700")}>
+                                                    {answers[currentIndex] === currentQ.answer 
+                                                        ? <i className="fa-solid fa-circle-check text-base"></i> 
+                                                        : <i className="fa-solid fa-circle-xmark text-base"></i>}
+                                                    {answers[currentIndex] === currentQ.answer ? 'Chính xác' : 'Sai'}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    <div className="p-6 sm:p-8">
+                                        <h3 className="text-xl text-slate-800 font-medium leading-relaxed mb-8">
+                                            {currentQ.question}
+                                        </h3>
+
+                                        <div className="space-y-3">
+                                            {['A', 'B', 'C', 'D'].map(key => {
+                                                if (!currentQ.options[key]) return null;
+                                                
+                                                const isSelected = answers[currentIndex] === key;
+                                                const isCorrectAnswer = currentQ.answer === key;
+                                                
+                                                const hasAnsweredCurrent = !!answers[currentIndex];
+                                                const showResultForThisQuestion = isResult || hasAnsweredCurrent;
+
+                                                let optionClass = "border-slate-200 text-slate-700 hover:border-red-300 hover:bg-slate-50 cursor-pointer";
+                                                
+                                                if (showResultForThisQuestion) {
+                                                    optionClass = "border-slate-200 text-slate-500 opacity-60 cursor-default";
+                                                    if (isCorrectAnswer) {
+                                                        optionClass = "border-green-500 bg-green-50 text-green-800 font-medium ring-1 ring-green-500";
+                                                    } else if (isSelected && !isCorrectAnswer) {
+                                                        optionClass = "border-red-400 bg-red-50 text-red-700 line-through decoration-red-400 decoration-2";
+                                                    }
+                                                } else {
+                                                    if (isSelected) {
+                                                        optionClass = "border-red-500 bg-red-50 text-red-800 ring-1 ring-red-500 font-medium";
+                                                    }
+                                                }
+
+                                                return (
+                                                    <div 
+                                                        key={key}
+                                                        onClick={() => handleSelectAnswer(key)}
+                                                        className={"relative flex items-start gap-4 p-4 rounded-xl border-2 transition-all " + optionClass}
+                                                    >
+                                                        <div className={
+                                                            "shrink-0 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm " + 
+                                                            (showResultForThisQuestion && isCorrectAnswer ? 'bg-green-500 text-white' : 
+                                                                showResultForThisQuestion && isSelected && !isCorrectAnswer ? 'bg-red-500 text-white' :
+                                                                isSelected && !showResultForThisQuestion ? 'bg-red-500 text-white' : 'bg-slate-100 text-slate-500')
+                                                        }>
+                                                            {key}
+                                                        </div>
+                                                        <div className="flex-1 pt-1 text-base leading-relaxed">
+                                                            {currentQ.options[key]}
+                                                        </div>
+                                                        
+                                                        {showResultForThisQuestion && isCorrectAnswer && (
+                                                            <i className="fa-solid fa-circle-check absolute right-4 top-1/2 -translate-y-1/2 text-green-500 text-2xl"></i>
+                                                        )}
+                                                        {showResultForThisQuestion && isSelected && !isCorrectAnswer && (
+                                                            <i className="fa-solid fa-circle-xmark absolute right-4 top-1/2 -translate-y-1/2 text-red-400 text-2xl"></i>
+                                                        )}
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    <div className="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+                                        <button 
+                                            onClick={() => setCurrentIndex(prev => Math.max(0, prev - 1))}
+                                            disabled={currentIndex === 0}
+                                            className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium text-slate-600 hover:bg-slate-200 disabled:opacity-30 transition-colors"
+                                        >
+                                            <i className="fa-solid fa-chevron-left text-xl"></i> <span className="hidden sm:inline">Câu Trước</span>
+                                        </button>
+                                        
+                                        <button 
+                                            onClick={() => setCurrentIndex(prev => Math.min(questions.length - 1, prev + 1))}
+                                            disabled={currentIndex === questions.length - 1}
+                                            className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-bold text-white bg-red-600 hover:bg-red-700 disabled:opacity-30 transition-colors shadow-md hover:shadow-lg"
+                                        >
+                                            <span className="hidden sm:inline">Câu Tiếp Theo</span> <i className="fa-solid fa-chevron-right text-xl"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {!isResult && currentIndex === questions.length - 1 && (
+                                <div className="mt-8 text-center p-6 bg-blue-50 border border-blue-100 rounded-2xl md:hidden">
+                                    <p className="text-blue-800 mb-4 font-medium">Bạn đã đến câu cuối cùng!</p>
+                                    <button 
+                                        onClick={submitQuiz}
+                                        className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl flex items-center justify-center gap-2 mx-auto transition-all shadow-lg hover:shadow-blue-500/30"
+                                    >
+                                        <i className="fa-solid fa-paper-plane text-xl"></i> Nộp Bài & Xem Điểm
+                                    </button>
+                                </div>
+                            )}
+                                </React.Fragment>
+                            )}
+                            
+                            <div className="h-12"></div>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
